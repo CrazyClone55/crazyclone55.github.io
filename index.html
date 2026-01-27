@@ -11,7 +11,7 @@ Although you can use them, for a more unique website, replace these images with 
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
 
-    <title>Aniserver</title>
+    <title>Shaan Patel Portfolio</title>
 
     <!-- Bootstrap Core CSS -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
@@ -28,197 +28,12 @@ Although you can use them, for a more unique website, replace these images with 
 
     <!-- Custom Fonts from Google -->
     <link href='http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/css'>
-
-    <script>
-        var totalCount = 105
-        function ChangeIt() {
-            var num = Math.ceil( Math.random()*totalCount);
-            const x = document.getElementById("myheader");
-            var url = './images/PNG/'+num+'.png';
-            var finalUrl = 'url(' + url + ')';
-            x.style.backgroundImage = finalUrl;
-            x.style.backgroundRepeat = "no-repeat";
-            console.log(num);
-        }
-    </script>
     
 </head>
 <body>
-    <div id="overlay" onclick="off()">
-        <div id="overlaytext">Site Under Development</div>
-    </div>
-    
-    
-    <!-- Navigation -->
-    <nav id="siteNav" class="navbar navbar-default navbar-fixed-top" role="navigation">
-        <div class="container">
-            <!-- Logo and responsive toggle -->
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#">
-                	<span class="glyphicon glyphicon-film"></span> 
-                	Aniserver
-                </a>
-            </div>
-            <!-- Navbar links -->
-            <div class="collapse navbar-collapse" id="navbar">
-                <ul class="nav navbar-nav navbar-right">
-                    <li class="active">
-                        <a href="#">Home</a>
-                    </li>
-					<li class="dropdown">
-						<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Services <span class="caret"></span></a>
-						<ul class="dropdown-menu" aria-labelledby="about-us">
-							<li><a href="#">Anime</a></li>
-							<li><a href="#">Manga</a></li>
-							<li><a href="#">Light Novels</a></li>
-						</ul>
-					</li>
-                    <li>
-                        <a href="#">Contact</a>
-                    </li>
-                </ul>
-                
-            </div><!-- /.navbar-collapse -->
-        </div><!-- /.container -->
-    </nav>
-
-	<!-- Header -->
-    <header id="myheader">
-        <div class="header-content">
-            <div class="header-content-inner">
-                <h1>Aniserver</h1>
-                <p>one stop for your manga, Anime, and Light Novel needs</p>
-                <a href="#" class="btn btn-primary btn-lg">Engage Now</a>
-            </div>
-        </div>
-    </header>
-    <script type="text/javascript"> 
-        ChangeIt();
-    </script> 
-
-	<!-- Intro Section -->
-    <section class="intro">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 col-lg-offset-2">
-                	<span class="glyphicon glyphicon-apple" style="font-size: 60px"></span>
-                    <h2 class="section-heading">User-First Server Library Management</h2>
-                    <p class="text-light">Professionally managed anime, manga, and light novel libraries for ease of consumption. Request additional items, and get notified of new releases.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-	<!-- Content 1 -->
-    <section class="content">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-6">
-                    <img class="img-responsive img-circle center-block" src="images/microphone.jpg" alt="">
-                </div>
-                <div class="col-sm-6">
-                	<h2 class="section-header">24/7 Availability</h2>
-                	<p class="lead text-muted">24/7 Server uptime for usage whenever you want. Don't be limited by offline servers and network issues.</p>
-                	<a href="#" class="btn btn-primary btn-lg">See Uptime</a>
-                </div>                
-                
-            </div>
-        </div>
-    </section>
-
-	<!-- Content 2 -->
-     <section class="content content-2">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-6">
-                	<h2 class="section-header">Superior Quality</h2>
-                	<p class="lead text-light">All content is scrutinized for only the best quality releases available (given adequate server space). Relax knowing you are getting the best possible experience</p>
-                	<a href="#" class="btn btn-default btn-lg">See the Difference</a>
-                </div>    
-                <div class="col-sm-6">
-                    <img class="img-responsive img-circle center-block" src="images/iphone.jpg" alt="">
-                </div>            
-                
-            </div>
-        </div>
-    </section>    
-
-    <!-- Promos -->
-	<div class="container-fluid">
-        <div class="row promo">
-        	<a href="#">
-				<div class="col-md-4 promo-item item-1">
-					<h3>
-						Server Specs
-					</h3>
-				</div>
-            </a>
-            <a href="#">
-				<div class="col-md-4 promo-item item-2">
-					<h3>
-						New Releases
-					</h3>
-				</div>
-            </a>
-			
-			<a href="#">
-				<div class="col-md-4 promo-item item-3">
-					<h3>
-						Available Content
-					</h3>
-				</div>
-            </a>
-        </div>
-    </div><!-- /.container-fluid -->
-
-	<!-- Content 3 -->
-     <section class="content content-3">
-        <div class="container">
-			<h2 class="section-header"><span class="glyphicon glyphicon-pushpin text-primary"></span><br>Connect</h2>
-			<p class="lead text-muted">Connect with other server uses to dicuss reviews, thoughts, and reactions to content</p> 
-                    <a href="#" class="btn btn-primary btn-lg">Talk Now</a>               
-            </div>
-        </div>
-    </section>
-    
-	<!-- Footer -->
-    <footer class="page-footer">
-    
-    	<!-- Contact Us -->
-        <div class="contact">
-        	<div class="container">
-				<h2 class="section-heading">Contact Me</h2>
-				<p><span class="glyphicon glyphicon-earphone"></span><br> <i>phone coming soon</i></p>
-				<p><span class="glyphicon glyphicon-envelope"></span><br> <i>mail coming soon</i></p>
-        	</div>
-        </div>
-        	
-        <!-- Copyright etc -->
-        <div class="small-print">
-        	<div class="container">
-        		<p>Copyright &copy; CrazyClone55 2015</p>
-        	</div>
-        </div>
-        
-    </footer>
-
-    <!-- jQuery -->
-    <script src="js/jquery-1.11.3.min.js"></script>
-
-    <!-- Bootstrap Core JavaScript -->
-    <script src="js/bootstrap.min.js"></script>
-
-    <!-- Plugin JavaScript -->
-    <script src="js/jquery.easing.min.js"></script>
-    
-    <!-- Custom Javascript -->
-    <script src="js/custom.js"></script>
+    <iframe src="./images/Shaan_Patel_Portfolio.pdf" width="100%" height="100%" style="border: none;" title="Embedded PDF Viewer">
+    <p>Your browser does not support iframes. <a href="document.pdf">Click here to download the PDF</a>.</p>
+</iframe>
 
 </body>
 
