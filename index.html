@@ -1,225 +1,1264 @@
 <!DOCTYPE html>
-<!-- Template by Quackit.com -->
-<!-- Images by various sources under the Creative Commons CC0 license and/or the Creative Commons Zero license. 
-Although you can use them, for a more unique website, replace these images with your own. -->
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- EDIT: your name + one-line pitch (shows in browser tab and link previews) -->
+<title>Shaan Patel — Aerospace &amp; Hardware Engineer</title>
+<meta name="description" content="Shaan Patel — aerospace engineer at Texas A&amp;M designing PCBs, RF telemetry, and ground support systems for high-power rocketry.">
+<meta name="theme-color" content="#05070d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #05070d;
+    --bg-2: #0a0e18;
+    --card: rgba(255,255,255,0.035);
+    --card-hover: rgba(255,255,255,0.06);
+    --text: #e9edf5;
+    --muted: #8c95a8;
+    --line: rgba(255,255,255,0.09);
+    --accent: #4f8cff;
+    --accent-2: #38e1ff;
+    --grad: linear-gradient(90deg, var(--accent), var(--accent-2));
+    --max: 1040px;
+    --ease: cubic-bezier(.2,.7,.2,1);
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-display: "Space Grotesk", "Inter", -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  }
+  h1, h2, h3, nav .brand, .stat .num { font-family: var(--font-display); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--accent); color: #fff; }
+  a { color: var(--accent-2); text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+  /* Scroll progress */
+  #progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--grad); z-index: 50; }
 
-    <title>Aniserver</title>
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+    transition: background .3s, border-color .3s, backdrop-filter .3s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled { background: rgba(5,7,13,0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  nav .brand { font-weight: 700; color: var(--text); letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+  nav .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 12px var(--accent-2); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+  nav ul a { position: relative; color: var(--muted); font-size: 15px; font-weight: 500; transition: color .2s; }
+  nav ul a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--grad); transform: scaleX(0); transition: transform .3s var(--ease); }
+  nav ul a:hover, nav ul a.active { color: var(--text); }
+  nav ul a.active::after { transform: scaleX(1); }
 
-    <!-- Bootstrap Core CSS -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
+  /* Hero */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
+  #stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero::after { /* glow + fade into page */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 110%, rgba(79,140,255,0.22), transparent 70%),
+      linear-gradient(to bottom, transparent 70%, var(--bg));
+  }
+  .hero .wrap { position: relative; z-index: 2; width: 100%; padding-top: 64px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 13px !important; display: inline-flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,0.03); margin-bottom: 28px; }
+  .eyebrow .live { width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 10px #3ddc84; animation: pulse 2s infinite; }
+  .hero h1 { font-size: clamp(44px, 8vw, 88px); line-height: 1.02; margin: 0 0 18px; letter-spacing: -0.035em; font-weight: 800; }
+  .hero h1 .char { display: inline-block; opacity: 0; transform: translateY(40px) rotate(6deg); animation: charIn .8s var(--ease) forwards; }
+  @keyframes charIn { to { opacity: 1; transform: none; } }
+  .hero .role { font-size: clamp(19px, 2.6vw, 24px); color: var(--muted); margin: 0 0 22px; }
+  .typed { color: var(--text); font-weight: 600; }
+  .caret { display: inline-block; width: 2px; height: 1em; background: var(--accent-2); vertical-align: -0.12em; margin-left: 3px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero .pitch { font-size: 19px; max-width: 620px; margin: 0 0 30px; color: #c3cad8; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 15px; margin-bottom: 34px; }
+  .facts span { display: inline-flex; align-items: center; gap: 8px; }
+  .facts span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .fade-up { opacity: 0; transform: translateY(18px); animation: fadeUp .9s var(--ease) forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: none; } }
 
-    <!-- Custom CSS: You can use this stylesheet to override any Bootstrap styles and/or apply your own styles -->
-    <link href="css/custom.css" rel="stylesheet">
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 15px;
+    border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,0.03);
+    transition: transform .25s var(--ease), border-color .25s, background .25s, box-shadow .25s;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.06); }
+  .btn.primary { background: var(--grad); border-color: transparent; color: #04101f; box-shadow: 0 8px 30px -8px rgba(79,140,255,0.6); }
+  .btn.primary:hover { box-shadow: 0 12px 40px -8px rgba(56,225,255,0.7); background: var(--grad); }
+  .btn::before { /* shine sweep */
+    content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg); transition: left .6s var(--ease);
+  }
+  .btn:hover::before { left: 130%; }
+  .btn svg { width: 16px; height: 16px; }
 
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
+  .scroll-cue { position: absolute; left: 50%; bottom: 28px; z-index: 2; transform: translateX(-50%); width: 24px; height: 38px; border: 2px solid rgba(255,255,255,0.25); border-radius: 14px; }
+  .scroll-cue::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--accent-2); animation: cue 1.8s infinite; }
+  @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
-    <!-- Custom Fonts from Google -->
-    <link href='http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/css'>
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-top: -20px; position: relative; z-index: 3; }
+  .stat { background: var(--bg-2); padding: 26px 22px; }
+  .stat .num { font-size: 36px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .stat .label { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-size: 12px; margin-top: 4px; }
 
-    <script>
-        var totalCount = 105
-        function ChangeIt() {
-            var num = Math.ceil( Math.random()*totalCount);
-            const x = document.getElementById("myheader");
-            var url = './images/PNG/'+num+'.png';
-            var finalUrl = 'url(' + url + ')';
-            x.style.backgroundImage = finalUrl;
-            x.style.backgroundRepeat = "no-repeat";
-            console.log(num);
-        }
-    </script>
-    
+  /* Sections */
+  section { position: relative; padding: 110px 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 44px; }
+  .sec-head .idx { font-family: var(--font-mono); font-size: 14px; color: var(--accent-2); }
+  .sec-head h2 { font-size: clamp(30px, 4vw, 42px); margin: 0; letter-spacing: -0.025em; }
+  .sec-head .rule { flex: 1; height: 1px; align-self: center; background: linear-gradient(90deg, var(--line), transparent); }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(36px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .project {
+    position: relative; display: flex; flex-direction: column;
+    border-radius: 20px; overflow: hidden; cursor: pointer;
+    background: var(--card); border: 1px solid var(--line);
+    transition: transform .4s var(--ease), border-color .4s, background .4s;
+    will-change: transform;
+    --mx: 50%; --my: 50%;
+  }
+  .project::before { /* mouse spotlight */
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s; z-index: 1;
+    background: radial-gradient(500px circle at var(--mx) var(--my), rgba(79,140,255,0.12), transparent 45%);
+  }
+  .project::after { /* glowing border on hover */
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity .4s; z-index: 3;
+    background: radial-gradient(300px circle at var(--mx) var(--my), rgba(56,225,255,0.75), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .project:hover, .project:focus-visible { background: var(--card-hover); outline: none; }
+  .project:hover::before, .project:hover::after, .project:focus-visible::after { opacity: 1; }
+
+  /* Image area (shows a placeholder until the image file exists) */
+  .thumb {
+    position: relative; overflow: hidden; aspect-ratio: 16 / 10; isolation: isolate;
+    background:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px) 0 0 / 28px 28px,
+      radial-gradient(ellipse at 30% 20%, rgba(79,140,255,0.35), transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(56,225,255,0.2), transparent 60%),
+      #0b1222;
+  }
+  .thumb .ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-family: var(--font-mono); font-size: 12px; color: rgba(255,255,255,0.45); padding: 20px; z-index: 0; }
+  .thumb .ph svg { display: block; width: 34px; height: 34px; margin: 0 auto 10px; color: rgba(255,255,255,0.35); }
+  .thumb img, .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform .8s var(--ease), filter .8s; filter: saturate(0.9) brightness(0.92); }
+  .project:hover .thumb img { transform: scale(1.06); filter: none; }
+  .thumb::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to top, rgba(5,7,13,0.55), transparent 50%); }
+
+  .project .body { position: relative; z-index: 2; padding: 26px 28px 26px; display: flex; flex-direction: column; flex: 1; }
+  .project .num { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: .08em; margin-bottom: 10px; }
+  .project h3 { font-size: 24px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .project .meta { font-family: var(--font-mono); color: var(--accent-2); font-size: 12.5px; margin: 0 0 16px; }
+  .project .summary { margin: 0 0 20px; color: #c3cad8; }
+  .project .more { margin-top: auto; padding-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--text); }
+  .project .more .arr { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); transition: transform .35s var(--ease), background .35s, border-color .35s; }
+  .project:hover .more .arr { transform: translateX(4px); background: var(--grad); border-color: transparent; color: #04101f; }
+  .project .details { display: none; }
+  .status { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; padding: 2px 9px; border-radius: 999px; font-size: 11px; letter-spacing: .06em; color: #ffd27a; background: rgba(255,186,73,0.1); border: 1px solid rgba(255,186,73,0.35); vertical-align: 1px; }
+  .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #ffba49; box-shadow: 0 0 8px #ffba49; animation: pulse 2s infinite; }
+  .phases { display: grid; gap: 0; margin: 6px 0 4px; }
+  .phase { position: relative; padding: 0 0 22px 30px; }
+  .phase:last-child { padding-bottom: 0; }
+  .phase::before { content: ""; position: absolute; left: 5px; top: 18px; bottom: -2px; width: 2px; background: var(--line); }
+  .phase:last-child::before { display: none; }
+  .phase::after { content: ""; position: absolute; left: 0; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+  .phase.now::after { background: #ffba49; box-shadow: 0 0 10px #ffba49; animation: pulse 2s infinite; }
+  .phase b { display: block; font-family: var(--font-display); font-size: 17px; color: var(--text); }
+  .phase .tagline { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .phase p { margin: 6px 0 0; }
+  .phase .gallery { margin-top: 14px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .phase .gallery .thumb { aspect-ratio: 16 / 10; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .tag { font-family: var(--font-mono); font-size: 12px; padding: 4px 12px; border-radius: 999px; background: rgba(79,140,255,0.1); border: 1px solid rgba(79,140,255,0.25); color: #a9c4ff; }
+  .links a { font-size: 15px; font-weight: 600; margin-right: 18px; display: inline-flex; gap: 6px; transition: gap .25s var(--ease); }
+  .links a:hover { gap: 10px; }
+
+  .diagram-wrap { margin: 4px 0 6px; padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: radial-gradient(ellipse at 30% 0%, rgba(79,140,255,0.08), transparent 60%), rgba(255,255,255,0.02); overflow-x: auto; }
+  .diagram { display: block; width: 100%; min-width: 560px; height: auto; }
+  .diagram .n rect { fill: #0e1526; stroke: rgba(255,255,255,0.16); stroke-width: 1; }
+  .diagram .main rect { stroke: rgba(56,225,255,0.55); fill: #0d1a2e; }
+  .diagram .hub rect { stroke: rgba(79,140,255,0.6); }
+  .diagram .veh rect { stroke: rgba(255,186,73,0.55); fill: #1a1508; }
+  .diagram .t { fill: var(--text); font: 600 14px var(--font-display); }
+  .diagram .s { fill: var(--muted); font: 12px var(--font-mono); }
+  .diagram .l { fill: none; stroke: rgba(56,225,255,0.55); stroke-width: 1.6; }
+  .diagram .l.pw { stroke: rgba(255,186,73,0.7); }
+  .diagram .l.can { stroke: rgba(255,186,73,0.7); }
+  .diagram .l.wifi { stroke-dasharray: 5 5; animation: dash 1.2s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -20; } }
+  .diagram .ahf { fill: rgba(255,186,73,0.8); }
+  .diagram .ll { fill: var(--muted); font: 11px var(--font-mono); }
+  .diagram .encl { fill: rgba(79,140,255,0.04); stroke: rgba(255,255,255,0.18); stroke-dasharray: 6 5; }
+  .diagram .conn { fill: rgba(255,186,73,0.12); stroke: rgba(255,186,73,0.6); }
+  .modal-body strong { color: var(--text); font-weight: 600; }
+  /* Project detail modal */
+  dialog#modal {
+    width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+    padding: 0; border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+    background: var(--bg-2); color: var(--text);
+    box-shadow: 0 40px 120px -20px rgba(0,0,0,0.8), 0 0 0 1px rgba(79,140,255,0.08);
+  }
+  dialog#modal::backdrop { background: rgba(2,4,10,0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  dialog#modal[open] { animation: modalIn .5s var(--ease); }
+  dialog#modal[open]::backdrop { animation: fade .4s ease; }
+  dialog#modal.closing { animation: modalOut .25s ease forwards; }
+  dialog#modal.closing::backdrop { animation: fade .25s ease reverse forwards; }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(30px) scale(.96); } }
+  @keyframes modalOut { to { opacity: 0; transform: translateY(16px) scale(.98); } }
+  @keyframes fade { from { opacity: 0; } }
+  .modal-scroll { max-height: inherit; overflow-y: auto; overscroll-behavior: contain; }
+  .modal-hero { position: relative; aspect-ratio: 16 / 7 !important; min-height: 220px; }
+  .modal-hero.thumb { min-height: 220px; }
+  .modal-hero::after { background: linear-gradient(to top, var(--bg-2), transparent 60%); }
+  .modal-top { position: sticky; top: 0; height: 0; z-index: 5; display: flex; justify-content: flex-end; gap: 8px; padding-right: 14px; }
+  .modal-top .icon-btn { margin-top: 14px; }
+  .icon-btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15); background: rgba(5,7,13,0.6); backdrop-filter: blur(8px); color: var(--text); cursor: pointer; transition: background .25s, transform .25s var(--ease); }
+  .icon-btn:hover { background: rgba(255,255,255,0.12); transform: scale(1.06); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .modal-body { padding: 8px 40px 40px; margin-top: -40px; position: relative; z-index: 3; }
+  .modal-body .num { font-family: var(--font-mono); font-size: 12px; color: var(--accent-2); letter-spacing: .08em; }
+  .modal-body h3 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 6px 0 8px; letter-spacing: -0.025em; }
+  .modal-body .meta { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+  .modal-body .tags { margin-bottom: 28px; }
+  .modal-body h4 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; color: var(--accent-2); margin: 30px 0 10px; }
+  .modal-body p { color: #c3cad8; margin: 0 0 12px; }
+  .modal-body ul { margin: 0 0 12px; padding: 0; list-style: none; }
+  .modal-body li { position: relative; padding-left: 22px; margin-bottom: 8px; color: #c3cad8; }
+  .modal-body li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+  .modal-body .results { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 6px 0 4px; }
+  .modal-body .results div { padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
+  .modal-body .results b { display: block; font-family: var(--font-display); font-size: 26px; letter-spacing: -0.02em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .modal-body .results span { font-size: 13px; color: var(--muted); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 6px; }
+  .gallery figure { margin: 0; }
+  .gallery .thumb { min-height: 0; aspect-ratio: 4 / 3; border-radius: 12px; border: 1px solid var(--line); }
+  .gallery .thumb::after { display: none; }
+  .gallery .thumb.wide { aspect-ratio: 16 / 9; }
+  .thumb video { filter: none; }
+  .gallery figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .modal-body .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .modal-nav { display: flex; justify-content: space-between; gap: 12px; padding: 18px 40px; border-top: 1px solid var(--line); }
+  .modal-nav button { background: none; border: 0; color: var(--muted); font: 500 14px var(--font-body); cursor: pointer; padding: 6px 0; transition: color .2s; }
+  .modal-nav button:hover { color: var(--text); }
+  body.modal-open { overflow: hidden; }
+
+  /* Experience timeline */
+  .timeline { position: relative; padding-left: 36px; }
+  .timeline .track { position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: var(--line); border-radius: 2px; }
+  .timeline .fill { position: absolute; left: 0; top: 0; width: 100%; height: 0; background: var(--grad); border-radius: 2px; box-shadow: 0 0 12px var(--accent-2); }
+  .job { position: relative; padding: 0 0 46px; }
+  .job:last-child { padding-bottom: 0; }
+  .job::before { content: ""; position: absolute; left: -36px; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); transition: border-color .4s, box-shadow .4s; }
+  .job.in::before { border-color: var(--accent-2); box-shadow: 0 0 14px var(--accent-2); }
+  .job .when { font-family: var(--font-mono); color: var(--accent-2); font-size: 13px; letter-spacing: .02em; }
+  .job h3 { font-size: 21px; margin: 4px 0 0; }
+  .job .org { color: var(--muted); margin: 0 0 10px; }
+  .job ul { margin: 0; padding-left: 20px; color: #c3cad8; }
+  .job li { margin-bottom: 4px; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .skill-group { padding: 26px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); transition: transform .35s var(--ease), border-color .35s; }
+  .skill-group:hover { transform: translateY(-4px); border-color: rgba(79,140,255,0.4); }
+  .skill-group h3 { font-size: 16px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+  .skill-group h3 svg { width: 20px; height: 20px; color: var(--accent-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-size: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); color: #c3cad8; transition: all .25s var(--ease); cursor: default; }
+  .chip:hover { color: #fff; border-color: var(--accent-2); background: rgba(56,225,255,0.1); box-shadow: 0 0 16px -4px var(--accent-2); }
+
+  /* Contact */
+  .contact-card {
+    position: relative; overflow: hidden; text-align: center; padding: 72px 28px; border-radius: 24px;
+    border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 0%, rgba(79,140,255,0.18), transparent 60%), var(--bg-2);
+  }
+  .contact-card .orbit { position: absolute; left: 50%; top: 50%; width: 760px; height: 760px; margin: -380px 0 0 -380px; border: 1px dashed rgba(255,255,255,0.07); border-radius: 50%; animation: spin 60s linear infinite; pointer-events: none; }
+  .contact-card .orbit::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 18px var(--accent-2); }
+  .contact-card .orbit.o2 { width: 520px; height: 520px; margin: -260px 0 0 -260px; animation-duration: 38s; animation-direction: reverse; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .contact-card h2 { font-size: clamp(32px, 5vw, 52px); margin: 0 0 14px; letter-spacing: -0.03em; position: relative; }
+  .contact-card p { font-size: 19px; color: var(--muted); max-width: 520px; margin: 0 auto 32px; position: relative; }
+  .contact-card .btns { justify-content: center; position: relative; }
+
+  footer { padding: 40px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    nav ul { gap: 18px; }
+    nav .brand { display: none; }
+    nav .wrap { justify-content: center; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .scroll-cue { display: none; }
+    .hero .wrap { padding-top: 96px; padding-bottom: 64px; }
+    .projects { grid-template-columns: 1fr; }
+    .project .body { padding: 24px 22px; }
+    .modal-body { padding: 8px 22px 28px; }
+    .modal-nav { padding: 14px 22px; }
+    dialog#modal { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; }
+    section { padding: 80px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .fade-up, .hero h1 .char { opacity: 1 !important; transform: none !important; }
+    html { scroll-behavior: auto; }
+  }
+  @media print {
+    nav, .btns, #stars, .scroll-cue, .orbit, #progress { display: none !important; }
+    body { background: #fff; color: #000; }
+    .reveal, .fade-up, .hero h1 .char { opacity: 1 !important; transform: none !important; }
+  }
+</style>
 </head>
 <body>
-    <div id="overlay" onclick="off()">
-        <div id="overlaytext">Site Under Development</div>
+
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot"></span>Shaan Patel</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="eyebrow fade-up" style="animation-delay:.1s"><span class="live"></span>Open to full-time roles · Graduating May 2027</div>
+
+    <h1 id="name">Shaan Patel</h1>
+
+    <!-- The rotating words are in the script at the bottom (ROLES) -->
+    <p class="role fade-up" style="animation-delay:.7s">Aerospace engineer building <span class="typed" id="typed"></span><span class="caret"></span></p>
+
+    <p class="pitch fade-up" style="animation-delay:.85s">
+      Senior aerospace engineering student at Texas A&amp;M. I design PCBs, RF telemetry systems,
+      and ground control infrastructure for high-power rocketry, with a focus on safety and
+      mission-critical system integration.
+    </p>
+    <div class="facts fade-up" style="animation-delay:1s">
+      <span>B.S. Aerospace Engineering · May 2027</span>
+      <span>GPA 3.6</span>
+      <span>U.S. Citizen</span>
     </div>
-    
-    
-    <!-- Navigation -->
-    <nav id="siteNav" class="navbar navbar-default navbar-fixed-top" role="navigation">
-        <div class="container">
-            <!-- Logo and responsive toggle -->
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a class="navbar-brand" href="#">
-                	<span class="glyphicon glyphicon-film"></span> 
-                	Aniserver
-                </a>
+    <div class="btns fade-up" style="animation-delay:1.15s">
+      <a class="btn primary" href="mailto:shaanpatel05@tamu.edu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/patelsp/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#projects" aria-label="Scroll to projects"></a>
+</header>
+
+<div class="wrap">
+  <!-- data-count = the number, data-suffix = text after it -->
+  <div class="stats reveal">
+    <div class="stat"><div class="num grad-text" data-count="30000" data-suffix="+ ft">0</div><div class="label">RF telemetry range</div></div>
+    <div class="stat"><div class="num grad-text" data-count="5" data-suffix="">0</div><div class="label">Custom flight PCBs</div></div>
+    <div class="stat"><div class="num grad-text" data-count="800" data-suffix="+ lbf">0</div><div class="label">Hybrid engines supported by GSE</div></div>
+    <div class="stat"><div class="num grad-text" data-count="0.5" data-suffix=" ms" data-decimals="1">0</div><div class="label">nRF link round-trip latency</div></div>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">01</span><h2>Projects</h2><span class="rule"></span></div>
+
+    <!--
+      Each card has two parts:
+        1. The card itself: image, title, one-line summary, tags.
+        2. <div class="details">: everything shown in the popup when the card is clicked.
+      Images go in an images/ folder next to index.html:
+        images/<card id>-1.jpg = cover image (on the card and at the top of the popup)
+        images/<card id>-2.jpg, -3.jpg = extra photos in the popup's gallery
+      Until a file exists, a placeholder shows the file name it expects.
+      Add <span class="status">ONGOING</span> inside the .num line to mark a project as in progress.
+      Each card's id gives it a shareable link, e.g. yoursite.com/#avionics-pcbs
+    -->
+    <div class="projects">
+
+      <article class="project reveal" id="plc-launch-control" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/plc-launch-control-1.jpg</span></span><img src="images/plc-launch-control-1.jpg" style="object-position: 50% 80%" alt="Launch tower at the pad with the vehicle loaded and ground support equipment set up" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <div class="num">PROJECT 01</div>
+          <h3>PLC-Based Launch Control System</h3>
+          <p class="meta">Ground support engineering · Texas A&amp;M Sounding Rocketry Team · Fall 2025 – Spring 2026</p>
+          <p class="summary">A self-contained pad-side system for launching SRT's hybrid rockets with no outside infrastructure: PLC control, sensing, cameras, a vehicle link, and wireless comms to mission control. It supported 3 hot fires, 2 cold flows, and a launch in one semester.</p>
+          <div class="tags"><span class="tag">LS Electric XGB PLC</span><span class="tag">EtherNet/IP</span><span class="tag">4–20 mA</span><span class="tag">CAN</span><span class="tag">P2P Wi-Fi</span></div>
+          <span class="more">View details <span class="arr">→</span></span>
+        </div>
+        <div class="details">
+          <h4>Overview</h4>
+          <p>Pad-side electronics that let the team launch its hybrid rockets with no other infrastructure. The whole system is self-contained in a set of plastic enclosures that network together on one LAN, which reaches back to mission control wirelessly.</p>
+          <h4>My role</h4>
+          <p>I designed the entire system, from mid Fall 2025 to mid Spring 2026.</p>
+          <h4>Results</h4>
+          <div class="results">
+            <div><b>8 in / 8 out</b><span>Sensor and control channels wired, on 16 / 16-channel hardware</span></div>
+            <div><b>2 mi</b><span>Wireless link, tested range</span></div>
+            <div><b>3 · 2 · 1</b><span>Hot fires · cold flows · launch, in one semester</span></div>
+          </div>
+          <h4>System architecture</h4>
+          <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 840 470" role="img" aria-label="System diagram: mission control links over point-to-point Wi-Fi to the pad Ethernet switch, which connects the PLC control box, PoE cameras, tower scale, and a CAN to EtherNet/IP converter for the vehicle. The power box feeds the control box and the control box drives the winch box.">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="ahf"/></marker></defs>
+  <!-- links -->
+  <path class="l pw" d="M170 75 H250" marker-end="url(#ah)"/>
+  <text class="ll" x="210" y="67" text-anchor="middle">power</text>
+  <path class="l" d="M610 85 H650"/>
+  <path class="l" d="M330 150 V295"/>
+  <text class="ll" x="338" y="228">EtherNet/IP</text>
+  <path class="l wifi" d="M170 325 H250"/>
+  <text class="ll" x="210" y="309" text-anchor="middle">P2P Wi-Fi</text>
+  <text class="ll" x="210" y="347" text-anchor="middle">one LAN</text>
+  <path class="l" d="M390 325 H430 V215 H470"/>
+  <path class="l" d="M430 280 H470"/>
+  <path class="l" d="M430 325 V345 H470"/>
+  <path class="l can" d="M645 370 V405" marker-end="url(#ah)"/>
+  <text class="ll" x="655" y="392">CAN</text>
+  <!-- nodes -->
+  <g class="n"><rect x="20" y="45" width="150" height="60" rx="10"/><text class="t" x="34" y="69">Power box</text><text class="s" x="34" y="88">Switching supplies</text></g>
+  <g class="n main"><rect x="250" y="20" width="360" height="130" rx="10"/><text class="t" x="264" y="44">DAQ &amp; control box</text><text class="s" x="264" y="63">LS Electric XGB PLC · 8 in / 8 out</text><text class="s" x="264" y="81">Relay card → SSRs → solenoids, e-match</text><text class="s" x="264" y="99">DAQ card ← pressure transducers</text><text class="s" x="264" y="117">RTD card ← temperature sensors</text></g>
+  <g class="n"><rect x="650" y="50" width="170" height="78" rx="10"/><text class="t" x="664" y="74">Winch box</text><text class="s" x="664" y="93">Fluids QD pull</text><text class="s" x="664" y="111">2 relays · fwd / rev</text></g>
+  <g class="n"><rect x="20" y="295" width="150" height="60" rx="10"/><text class="t" x="34" y="319">Mission control</text><text class="s" x="34" y="338">Operator stations</text></g>
+  <g class="n hub"><rect x="250" y="295" width="140" height="60" rx="10"/><text class="t" x="264" y="319">Ethernet switch</text><text class="s" x="264" y="338">Pad LAN</text></g>
+  <g class="n"><rect x="470" y="190" width="350" height="50" rx="10"/><text class="t" x="484" y="214">PoE pan-tilt cameras</text></g>
+  <g class="n"><rect x="470" y="255" width="350" height="50" rx="10"/><text class="t" x="484" y="279">Tower scale · bus coupler + load cell card</text></g>
+  <g class="n"><rect x="470" y="320" width="350" height="50" rx="10"/><text class="t" x="484" y="344">CAN ↔ EtherNet/IP converter</text></g>
+  <g class="n veh"><rect x="470" y="405" width="350" height="45" rx="10"/><text class="t" x="484" y="429">Vehicle CAN bus</text></g>
+</svg></div>
+          <h4>Control &amp; sensing</h4>
+          <ul>
+            <li>Built around an LS Electric XGB PLC (XEM-DN32HP CPU) for reliable, deterministic control, with a 16-channel relay card and two 8-channel analog input cards. This system wired 8 inputs and 8 outputs.</li>
+            <li>The PLC's relay card switches external higher-current solid-state relays that drive the solenoid valves and the igniter.</li>
+            <li>The analog input cards read the pressure transducers, which are being moved from 0–5 V outputs to 4–20 mA current loops for better noise immunity.</li>
+            <li>An RTD card, added later, reads the temperature sensors.</li>
+            <li>Commands and telemetry run over the LAN using a custom protocol built on top of EtherNet/IP.</li>
+          </ul>
+          <h4>Safety &amp; noise</h4>
+          <ul>
+            <li>Flyback diodes on the solenoids clamp the inductive kickback when a valve closes.</li>
+            <li>An auto-resetting breaker protects the e-match leads.</li>
+            <li>All switching power supplies sit in a separate power box, keeping their noise away from the sensor measurements.</li>
+          </ul>
+          <h4>Subsystems</h4>
+          <ul>
+            <li><strong>Winch box:</strong> pulls the fluids quick-disconnect (QD) off the vehicle. The PLC drives two relays wired as a reversing pair, so the DC winch motor runs forward and backward.</li>
+            <li><strong>Cameras:</strong> PoE pan-tilt cameras on the pad switch for live video.</li>
+            <li><strong>Wireless link:</strong> a point-to-point Wi-Fi bridge that puts the pad and mission control on the same LAN.</li>
+            <li><strong>Vehicle link:</strong> a CAN-to-EtherNet/IP converter that talks to the rocket's onboard CAN bus.</li>
+          </ul>
+          <h4>Tower scale</h4>
+          <p>I designed a scale built into the launch tower that weighs the vehicle during propellant loading, so we can measure fill level directly. Its box on the tower holds an LS Electric RAPIEnet+ bus coupler (XEL-BSSRT) and a load cell module (XBF-LD02S), and reports over the same network as the rest of the system.</p>
+          <div class="gallery">
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/plc-launch-control-4.jpg</span></span><img src="images/plc-launch-control-4.jpg" alt="S-type load cell mounted between plates on the launch tower" loading="lazy" onerror="this.remove()"></div><figcaption>Load cell on the tower</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/plc-launch-control-3.jpg</span></span><img src="images/plc-launch-control-3.jpg" alt="Vehicle weight box: LS Electric bus coupler and load cell module in a clear enclosure" loading="lazy" onerror="this.remove()"></div><figcaption>Tower scale box (vehicle weight)</figcaption></figure>
+          </div>
+          <h4>Gallery</h4>
+          <div class="gallery">
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/plc-launch-control-2.jpg</span></span><img src="images/plc-launch-control-2.jpg" alt="DAQ and control box" loading="lazy" onerror="this.remove()"></div><figcaption>DAQ &amp; control box</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/plc-launch-control-5.jpg</span></span><img src="images/plc-launch-control-5.jpg" alt="Side of the control box with an Ethernet port and XLR connectors" loading="lazy" onerror="this.remove()"></div><figcaption>Ethernet, sensor, and power connectors</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/plc-launch-control-6.jpg</span></span><img src="images/plc-launch-control-6.jpg" alt="Side of the control box with eight orange output connectors" loading="lazy" onerror="this.remove()"></div><figcaption>8 output connectors</figcaption></figure>
+            
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal" id="ul1-daq" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/ul1-daq-1.jpg</span></span><img src="images/ul1-daq-1.jpg" style="object-position: 62% 50%" alt="Inside the UL-1 DAQ enclosure: microcontroller, relay boards, terminal blocks, and power supplies" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <div class="num">PROJECT 02</div>
+          <h3>UL-1 DAQ System</h3>
+          <p class="meta">DAQ lead · UL-1 liquid engine · Texas A&amp;M Sounding Rocketry Team · Fall 2025</p>
+          <p class="summary">A low-cost, fast-to-iterate DAQ and control system for UL-1, A&amp;M's first successful regeneratively cooled bipropellant liquid engine: 16 sensor channels, 2 valve servos, and 10 relay outputs. It captured data on all 7 tests.</p>
+          <div class="tags"><span class="tag">Teensy 4.1</span><span class="tag">ADS1115</span><span class="tag">EtherNet/IP</span><span class="tag">RapidHarness</span></div>
+          <span class="more">View details <span class="arr">→</span></span>
+        </div>
+        <div class="details">
+          <h4>Overview</h4>
+          <p>UL-1 ("Unnamed Liquid 1") was Texas A&amp;M's first successful regeneratively cooled bipropellant liquid rocket engine. I was in charge of all of its data acquisition and control.</p>
+          <h4>The constraint</h4>
+          <p>The university wasn't allowing liquid engine work. Our agreement was that we wouldn't use school- or team-owned hardware in any way that put it at risk, and we couldn't test at our main test site on campus. That ruled out both the DAQ built into our test stand and our launch control system, so I designed a new system, optimized for cost and iteration time.</p>
+          <h4>Results</h4>
+          <p>The system supported 2 UL-1 cold flows and 2 hot fire days with 5 fires in total, and captured data on all 7 tests.</p>
+          <div class="results">
+            <div><b>7 / 7</b><span>Tests with data: 2 cold flows, 5 hot fires</span></div>
+            <div><b>16</b><span>PT and load cell channels, 500 Hz per ADC</span></div>
+            <div><b>$600</b><span>Total cost against a $500 target, including bulk consumables for future projects</span></div>
+            <div><b>3 wks</b><span>From start to rev 2</span></div>
+          </div>
+          <h4>System architecture</h4>
+          <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 840 320" role="img" aria-label="Block diagram: 16 sensors, 2 valve servos and 10 relay outputs connect through one 47-pin circular connector to the DAQ enclosure. Inside, four ADS1115 ADCs feed a Teensy 4.1 over I2C; the Teensy drives the servos and a relay board, and talks to the in-house SCADA software over Ethernet using EtherNet/IP.">
+  <rect class="encl" x="262" y="10" width="356" height="300" rx="14"/>
+  <text class="ll" x="606" y="30" text-anchor="end">PORTABLE DAQ ENCLOSURE</text>
+  <rect class="conn" x="214" y="20" width="30" height="280" rx="6"/>
+  <text class="ll" transform="translate(234 160) rotate(-90)" text-anchor="middle">47-PIN CIRCULAR CONNECTOR</text>
+  <path class="l" d="M190 60 H290"/>
+  <path class="l" d="M430 60 H530 V125"/>
+  <text class="ll" x="482" y="52">I²C</text>
+  <path class="l" d="M460 160 H190"/>
+  <text class="ll" x="300" y="152">PWM</text>
+  <path class="l" d="M460 180 H448 V260 H430"/>
+  <text class="ll" x="440" y="222" text-anchor="end">GPIO</text>
+  <path class="l" d="M290 260 H190"/>
+  <path class="l" d="M530 195 V230"/>
+  <path class="l can" d="M600 257 H650"/>
+  <g class="n"><rect x="20" y="32" width="170" height="56" rx="10"/><text class="t" x="34" y="56">16 sensors</text><text class="s" x="34" y="75">PTs + load cells</text></g>
+  <g class="n"><rect x="20" y="132" width="170" height="56" rx="10"/><text class="t" x="34" y="156">Main valves</text><text class="s" x="34" y="175">2 servos</text></g>
+  <g class="n"><rect x="20" y="232" width="170" height="56" rx="10"/><text class="t" x="34" y="256">Relay outputs</text><text class="s" x="34" y="275">10 channels</text></g>
+  <g class="n"><rect x="290" y="32" width="140" height="56" rx="10"/><text class="t" x="304" y="56">4× ADS1115</text><text class="s" x="304" y="75">16-bit · 500 Hz each</text></g>
+  <g class="n main"><rect x="460" y="125" width="140" height="70" rx="10"/><text class="t" x="474" y="149">Teensy 4.1</text><text class="s" x="474" y="168">Microcontroller</text></g>
+  <g class="n"><rect x="290" y="232" width="140" height="56" rx="10"/><text class="t" x="304" y="256">Relay board</text><text class="s" x="304" y="275">COTS</text></g>
+  <g class="n"><rect x="460" y="230" width="140" height="55" rx="10"/><text class="t" x="474" y="254">Ethernet module</text></g>
+  <g class="n veh"><rect x="650" y="224" width="170" height="66" rx="10"/><text class="t" x="664" y="248">In-house SCADA</text><text class="s" x="664" y="267">EtherNet/IP</text></g>
+</svg></div>
+          <h4>Hardware</h4>
+          <ul>
+            <li>Built around a Teensy 4.1 microcontroller.</li>
+            <li>Four ADS1115 16-bit ADCs read 16 channels of pressure transducers and load cells, each ADC module sampling at 500 Hz.</li>
+            <li>Two servos actuate the engine's main valves.</li>
+            <li>An off-the-shelf relay board, driven from the Teensy's GPIO, provides 10 relay outputs.</li>
+          </ul>
+          <h4>Development</h4>
+          <div class="phases">
+            <div class="phase"><b>Rev 1 · Arduino</b><span class="tagline">2 weeks</span><p>The first version ran on an Arduino.</p></div>
+            <div class="phase"><b>Rev 2 · Teensy 4.1</b><span class="tagline">1 more week</span><p>Moved to a Teensy 4.1 for a higher data rate, and optimized the code.</p></div>
+          </div>
+          <h4>Software</h4>
+          <p>An Ethernet module connects the Teensy to the team's in-house SCADA software. I wrote an EtherNet/IP implementation for the Teensy so it plugs into SCADA like the rest of our equipment.</p>
+          <h4>Unified harness</h4>
+          <p>The system had to be portable but still needed a lot of input and output connections. Instead of many separate cables, I designed a single unified harness in RapidHarness, terminating at a 47-pin circular locking connector on the enclosure.</p>
+          <div class="gallery">
+            <figure><div class="thumb wide"><video src="images/ul1-daq-harness.mp4" poster="images/ul1-daq-harness-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Building the UL-1 wiring harness"></video></div><figcaption>Building the harness</figcaption></figure>
+          </div>
+          <h4>Gallery</h4>
+          <div class="gallery">
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/ul1-daq-2.jpg</span></span><img src="images/ul1-daq-2.jpg" style="object-position: 55% 70%" alt="The DAQ enclosure mounted on the UL-1 test stand at the test site, with the harness plugged into its 47-pin connector" loading="lazy" onerror="this.remove()"></div><figcaption>On the test stand, harness at the 47-pin connector</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/ul1-daq-3.jpg</span></span><a href="images/ul1-daq-3.jpg" target="_blank" rel="noopener"><img src="images/ul1-daq-3.jpg" style="object-fit: contain; background: #fff" alt="RapidHarness drawing of the full UL-1 test harness: fill panel, engine, and tank sensor branches with wire tables and bill of materials" loading="lazy" onerror="this.remove()"></a></div><figcaption>Harness design in RapidHarness (click to enlarge)</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal" id="car-telemetry" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-1.jpg</span></span><img src="images/car-telemetry-1.jpg" style="object-position: 50% 44%" alt="The V1 telemetry system: a 3D printed CAN bus and datalogger enclosure with five circular sensor connectors and an antenna port" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <div class="num">PROJECT 03<span class="status">V2 IN PROGRESS</span></div>
+          <h3>Car Telemetry &amp; Vehicle Controller</h3>
+          <p class="meta">Personal project · Summer 2024 – present</p>
+          <p class="summary">A track telemetry system, then an auxiliary relay controller that kept dying in my car. V2 combines both into a hardened STM32 board built so that no wiring mistake or automotive fault should be able to kill it.</p>
+          <div class="tags"><span class="tag">STM32G0B1</span><span class="tag">CAN-FD</span><span class="tag">Altium Designer</span><span class="tag">Automotive protection</span><span class="tag">Python</span></div>
+          <span class="more">View details <span class="arr">→</span></span>
+        </div>
+        <div class="details">
+          <h4>Overview</h4>
+          <p>This started as a telemetry system for track days and grew into a vehicle management system. V2 takes what I learned from the telemetry build and from an auxiliary relay controller that kept failing, and combines them into a single custom board.</p>
+          <h4>Development</h4>
+          <div class="phases">
+            <div class="phase"><b>V1 · Telemetry system</b><span class="tagline">Summer 2024 · Arduino Mega</span><p>Read the CAN bus, 4 IR thermometers for brake disc temperatures, a GPS, and an IMU. It recorded everything locally and sent it over a wireless telemetry link.</p></div>
+            <div class="phase"><b>Track test · MSR Houston</b><span class="tagline">On a friend's BMW M235iR</span><p>It worked and proved the concept. It also showed what to fix: the wireless data rate was low and choppy, the IMU data was noisy, and only a few CAN channels were set up.</p></div>
+            <div class="phase"><b>Proof of concept · Auxiliary relay control</b><span class="tagline">Spring 2026 · switch panel + Arduino</span><p>To control auxiliary loads like light bars and a winch, I 3D scanned an empty space in my car and 3D printed a tray for switches and buttons. An Arduino read the panel and drove a relay board, which switched the car's 12 V relays, so a button could run a programmed sequence like a strobe while a switch controlled the same light directly. It worked well, but the Arduino kept dying: functions dropped out one by one until it had to be replaced. Testing showed the 5 V converter passed voltage spikes through whenever the 12 V supply spiked.</p></div>
+            <div class="phase now"><b>V2 · Hardened STM32 vehicle controller</b><span class="tagline">In progress</span><p>One custom board that combines both projects, designed around the failures I'd seen.</p></div>
+          </div>
+          <h4>V2 at a glance</h4>
+          <div class="results">
+            <div><b>398</b><span>Parts across 11 schematic sheets in Altium Designer</span></div>
+            <div><b>16</b><span>Protected outputs: 5 relay drivers, 7 sourcing, 4 sinking</span></div>
+            <div><b>66</b><span>Worst-case tolerance checks, all passing</span></div>
+            <div><b>29</b><span>Issues found in design audits and fixed before layout</span></div>
+          </div>
+          <p>It's a 12 V automotive controller, rated to survive 24 V jump starts, built around an STM32G0B1 (LQFP-100). It reads 10 buttons and switches, drives 5 automotive relays and 11 more digital outputs, has dual CAN-FD, a 2 to 3.5 in color SPI display, and three hardened UART ports for a radio, a second MCU, and expansion. USB-C goes into the STM32's built-in bootloader, so the board can always be reflashed.</p>
+          <h4>V2 architecture</h4>
+          <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 840 350" role="img" aria-label="Block diagram: 12 V battery power passes through a fuse and TVS, then an eFuse, then a 60 V buck converter and a 3.3 V LDO to the STM32G0B1. Clamped inputs, dual CAN-FD and three UARTs connect on the left; five smart high-side relay drivers, eleven current-limited digital outputs and an SPI color display on the right; USB-C and SWD below.">
+  <path class="l pw" d="M150 48 H175"/>
+  <path class="l pw" d="M305 48 H330"/>
+  <path class="l pw" d="M460 48 H485"/>
+  <path class="l pw" d="M615 48 H640"/>
+  <path class="l pw" d="M705 76 V100 H420 V150"/>
+  <text class="ll" x="430" y="118">3.3 V · crowbar-guarded</text>
+  <path class="l" d="M170 148 H330"/>
+  <path class="l can" d="M170 223 H330"/>
+  <path class="l" d="M170 298 H250 V235 H330"/>
+  <path class="l" d="M510 165 H640 V148"/>
+  <path class="l" d="M510 210 H575 V223 H640"/>
+  <path class="l" d="M510 235 H590 V298 H640"/>
+  <path class="l" d="M420 250 V285"/>
+  <g class="n"><rect x="20" y="20" width="130" height="56" rx="10"/><text class="t" x="34" y="44">12 V battery</text><text class="s" x="34" y="63">24 V jump safe</text></g>
+  <g class="n"><rect x="175" y="20" width="130" height="56" rx="10"/><text class="t" x="189" y="44">Fuse + TVS</text><text class="s" x="189" y="63">Load-dump clamp</text></g>
+  <g class="n"><rect x="330" y="20" width="130" height="56" rx="10"/><text class="t" x="344" y="44">eFuse</text><text class="s" x="344" y="63">Reverse · OV · limit</text></g>
+  <g class="n"><rect x="485" y="20" width="130" height="56" rx="10"/><text class="t" x="499" y="44">60 V buck</text><text class="s" x="499" y="63">5 V rail</text></g>
+  <g class="n"><rect x="640" y="20" width="130" height="56" rx="10"/><text class="t" x="654" y="44">3.3 V LDO</text><text class="s" x="654" y="63">Logic rail</text></g>
+  <g class="n"><rect x="20" y="120" width="150" height="56" rx="10"/><text class="t" x="34" y="144">10 inputs</text><text class="s" x="34" y="163">Clamped · battery-safe</text></g>
+  <g class="n"><rect x="20" y="195" width="150" height="56" rx="10"/><text class="t" x="34" y="219">2× CAN-FD</text><text class="s" x="34" y="238">ESD-protected</text></g>
+  <g class="n"><rect x="20" y="270" width="150" height="56" rx="10"/><text class="t" x="34" y="294">3 UARTs</text><text class="s" x="34" y="313">Radio · MCU · expansion</text></g>
+  <g class="n main"><rect x="330" y="150" width="180" height="100" rx="10"/><text class="t" x="344" y="176">STM32G0B1</text><text class="s" x="344" y="196">LQFP-100</text><text class="s" x="344" y="214">Watchdog · output enable</text></g>
+  <g class="n"><rect x="640" y="120" width="180" height="56" rx="10"/><text class="t" x="654" y="144">5 relay drivers</text><text class="s" x="654" y="163">Smart high-side</text></g>
+  <g class="n"><rect x="640" y="195" width="180" height="56" rx="10"/><text class="t" x="654" y="219">11 digital outputs</text><text class="s" x="654" y="238">7 sourcing · 4 sinking</text></g>
+  <g class="n"><rect x="640" y="270" width="180" height="56" rx="10"/><text class="t" x="654" y="294">Color TFT</text><text class="s" x="654" y="313">SPI · current-limited</text></g>
+  <g class="n veh"><rect x="355" y="285" width="130" height="50" rx="10"/><text class="t" x="369" y="306">USB-C + SWD</text><text class="s" x="369" y="323">ROM bootloader</text></g>
+</svg></div>
+          <h4>Protection</h4>
+          <p>Every fault I could think of ends with one channel, or the whole board, switching itself off and recovering, never with a dead chip.</p>
+          <ul>
+            <li><strong>Reverse battery:</strong> the eFuse's blocking FET stays off and nothing is powered.</li>
+            <li><strong>Load dump or overvoltage:</strong> a TVS clamps the spike and the eFuse disconnects above about 34 V. This is the failure that killed the Arduino.</li>
+            <li><strong>Short inside the board:</strong> the eFuse limits current to 3.7 to 4.3 A and retries, with a 5 A fuse as the last resort.</li>
+            <li><strong>Shorted or open output:</strong> smart switches current-limit, shut down hot, and report faults, and open-load detection flags a broken relay wire.</li>
+            <li><strong>Input or UART wire touching the battery:</strong> series resistors and clamps keep the current into the MCU pin under its limit, even at 24 V.</li>
+            <li><strong>Logic rail driven too high:</strong> crowbars on both rails short them until a fuse or the eFuse trips.</li>
+            <li><strong>Firmware crash or bad flash:</strong> outputs stay off until firmware enables them, watchdogs reset the MCU, and the ROM USB bootloader always allows a reflash.</li>
+          </ul>
+          <h4>Verification before layout</h4>
+          <ul>
+            <li><strong>Datasheet audits:</strong> every circuit reviewed against absolute maximums, injection-current limits, and thresholds. 29 issues found, all fixed.</li>
+            <li><strong>Worst-case tolerance analysis:</strong> a Python script recomputes every threshold and limit at component tolerance extremes, 66 checks in all, including the eFuse turn-on, 5 V output, crowbar trip points, and power in each protection part.</li>
+            <li><strong>Single-source netlist:</strong> the schematic lives in one Python netlist (398 parts, 254 nets, about 1,130 connections) with custom rule checks, such as catching any connector pin wired straight to the MCU. The schematic PDF is generated from it.</li>
+            <li><strong>Library cross-check:</strong> a script matched every IC pin to the datasheets and ST's pin database before I built the Altium library. It caught several look-alike parts whose pinouts differ, any of which would have meant a dead board.</li>
+          </ul>
+          <h4>Status</h4>
+          <p>The schematic and its verification are complete, and the Altium library is being built. Next come PCB layout, fabrication, hand assembly with a solder-paste stencil and reflow oven, bring-up, and firmware.</p>
+          <h4>Gallery</h4>
+          <div class="gallery">
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-2.jpg</span></span><img src="images/car-telemetry-2.jpg" alt="The V1 telemetry system from an angle, showing the power switch and connectors" loading="lazy" onerror="this.remove()"></div><figcaption>V1 CAN bus and datalogger</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-3.jpg</span></span><img src="images/car-telemetry-3.jpg" style="object-position: 50% 55%" alt="3D printed switch panel in the car tray: a master switch, five indicator lights, five toggle switches, and five push buttons" loading="lazy" onerror="this.remove()"></div><figcaption>3D printed switch panel</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-4.png</span></span><a href="images/car-telemetry-4.png" target="_blank" rel="noopener"><img src="images/car-telemetry-4.png" style="object-fit: contain; background: #fff" alt="V2 system schematic: power input and protection, hardened inputs and ports, the STM32G0B1 MCU, protected outputs, and the CAN-FD and display section" loading="lazy" onerror="this.remove()"></a></div><figcaption>V2 system schematic (click to enlarge)</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal" id="lumina" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/lumina-1.jpg</span></span><img src="images/lumina-1.jpg" style="object-position: 50% 63%" alt="The empty Lumina control box mounted on the launch tower trailer, lid open, with connector holes marked on its side" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <div class="num">PROJECT 04<span class="status">ONGOING</span></div>
+          <h3>Lumina Testing and Launch System</h3>
+          <p class="meta">Lead GSE member · Texas A&amp;M Sounding Rocketry Team · Sep 2026 – present</p>
+          <p class="summary">Testing and launch infrastructure for Lumina, A&amp;M's first liquid-fueled flight vehicle. I'm rebuilding our PLC launch control system as a permanent fixture on the launch tower trailer, with every I/O channel wired out and onboard battery power, to cut setup from hours to under 30 minutes.</p>
+          <div class="tags"><span class="tag">LS Electric XGB PLC</span><span class="tag">4–20 mA</span><span class="tag">PoE</span><span class="tag">LiFePO4</span><span class="tag">Trailer integration</span></div>
+          <span class="more">View details <span class="arr">→</span></span>
+        </div>
+        <div class="details">
+          <h4>Overview</h4>
+          <p>Lumina will be Texas A&amp;M's first liquid-fueled flight vehicle. As the lead GSE member, I'm building the system that will test and launch it.</p>
+          <p>Our PLC-based launch control system proved the reliability. Lumina's system is about speed: instead of portable boxes we haul out and wire up for every test, everything becomes a permanent part of the launch tower trailer.</p>
+          <div class="results">
+            <div><b>&lt;30 min</b><span>Target setup time for a test or launch, down from hours</span></div>
+            <div><b>16 / 16</b><span>General inputs and relay outputs, up from 8 / 8 wired</span></div>
+            <div><b>8</b><span>External Ethernet ports, all PoE</span></div>
+            <div><b>150 Ah</b><span>12 V LiFePO4 battery built into the box</span></div>
+          </div>
+          <h4>Layout</h4>
+          <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 840 260" role="img" aria-label="Layout: two boxes mounted on the launch tower trailer. The electronics box holds the PLC and I/O cards with every channel wired out (16 general inputs, 2 RTDs, 16 relay outputs), 8 external PoE Ethernet ports, and a 150 Ah 12 V LiFePO4 battery. The storage box holds tools and spare components.">
+  <rect class="encl" x="10" y="10" width="820" height="240" rx="14"/>
+  <text class="ll" x="30" y="34">LAUNCH TOWER TRAILER</text>
+  <g class="n main"><rect x="30" y="52" width="390" height="178" rx="10"/><text class="t" x="46" y="78">Box 1 · Electronics</text><text class="s" x="46" y="102">PLC + I/O cards, every channel wired out</text><text class="s" x="46" y="124">16 inputs · 0–5 V or 4–20 mA</text><text class="s" x="46" y="146">2 RTDs · 16 relay outputs</text><text class="s" x="46" y="168">8 external Ethernet ports, all PoE</text><text class="s" x="46" y="190">150 Ah 12 V LiFePO4 battery</text></g>
+  <g class="n"><rect x="445" y="52" width="190" height="178" rx="10"/><text class="t" x="461" y="78">Box 2 · Storage</text><text class="s" x="461" y="102">Tools</text><text class="s" x="461" y="124">Spare components</text></g>
+  <g class="n veh"><rect x="660" y="52" width="150" height="178" rx="10"/><text class="t" x="676" y="78">Launch tower</text><text class="s" x="676" y="102">Same trailer</text></g>
+</svg></div>
+          <h4>Expanded capability</h4>
+          <p>The goal is a connection and support for every channel on the PLC and its I/O cards.</p>
+          <ul>
+            <li><strong>16 general inputs</strong>, each accepting 0–5 V or 4–20 mA sensors.</li>
+            <li><strong>2 RTD inputs</strong> for temperature.</li>
+            <li><strong>16 relay outputs</strong> for valves, igniters, and other actuators.</li>
+            <li><strong>8 external Ethernet ports, all PoE</strong>, for cameras and networked equipment.</li>
+            <li><strong>A 150 Ah 12 V LiFePO4 battery</strong> inside the box, so the system brings its own power.</li>
+          </ul>
+          <h4>Trailer integration</h4>
+          <ul>
+            <li>The system is rebuilt into two boxes mounted on the launch tower trailer, so it travels with the tower already wired.</li>
+            <li>The electronics box houses everything needed for a test or launch.</li>
+            <li>The storage box holds tools and spare components, so the field kit is always with the trailer.</li>
+          </ul>
+          <h4>Progression</h4>
+          <div class="phases">
+            <div class="phase"><b>PLC launch control system</b><span class="tagline">Fall 2025 – Spring 2026 · reliability</span><p>Portable, self-contained boxes with 8 inputs and 8 outputs wired. Supported 3 hot fires, 2 cold flows, and a launch in one semester.</p></div>
+            <div class="phase now"><b>Lumina testing and launch system</b><span class="tagline">Sep 2026 – present · speed</span><p>A permanent trailer installation with every channel wired out, 8 PoE ports, and onboard battery power, targeting setup in under 30 minutes.</p></div>
+          </div>
+          <h4>Gallery</h4>
+          <div class="gallery">
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></span></div><figcaption>Connector panel</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Coming soon</span></span></div><figcaption>Electronics installed</figcaption></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal" id="avionics-pcbs" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/xbee-stack-1.jpg</span></span><img src="images/xbee-stack-1.jpg" alt="The assembled XBee board stack with its 1 W radio and RP-SMA antenna connector" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <div class="num">PROJECT 05</div>
+          <h3>Avionics PCBs</h3>
+          <p class="meta">Avionics Member · Texas A&amp;M Sounding Rocketry Team</p>
+          <p class="summary">Four flight boards, from my first 2-layer design to a 4-layer RF stack with its own power regulation.</p>
+          <div class="tags"><span class="tag">PCB design</span><span class="tag">4-layer</span><span class="tag">RF / impedance matching</span><span class="tag">Power electronics</span></div>
+          <span class="more">View all 4 boards <span class="arr">→</span></span>
+        </div>
+        <div class="details">
+          <h4>Overview</h4>
+          <p>As an avionics member on Texas A&amp;M's Sounding Rocketry Team, I designed the boards that connect our payload's radio, cameras, and batteries to the custom telemetry system. Each board took on something I hadn't done before.</p>
+          <h4>The boards</h4>
+          <div class="phases">
+            <div class="phase">
+              <b>1 · XBee Carrier Board</b><span class="tagline">First PCB · 2-layer · hand assembled</span>
+              <p>An interface between an off-the-shelf XBee 900 MHz radio and our custom telemetry system. It has headers for the radio, decoupling capacitors to clean up the supply, 0 Ω jumpers for selecting the interface, and a ribbon connector to the main telemetry board. I ordered it bare and hand-soldered it. The wire jumper is there because I melted one of the ribbon connector's pads, an early lesson in soldering heat control.</p>
+              <div class="gallery">
+                <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/xbee-carrier-1.jpg</span></span><img src="images/xbee-carrier-1.jpg" alt="3D render" loading="lazy" onerror="this.remove()"></div><figcaption>3D render</figcaption></figure>
+                <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/xbee-carrier-2.jpg</span></span><img src="images/xbee-carrier-2.jpg" alt="Assembled board" loading="lazy" onerror="this.remove()"></div><figcaption>Assembled board</figcaption></figure>
+              </div>
             </div>
-            <!-- Navbar links -->
-            <div class="collapse navbar-collapse" id="navbar">
-                <ul class="nav navbar-nav navbar-right">
-                    <li class="active">
-                        <a href="#">Home</a>
-                    </li>
-					<li class="dropdown">
-						<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Services <span class="caret"></span></a>
-						<ul class="dropdown-menu" aria-labelledby="about-us">
-							<li><a href="#">Anime</a></li>
-							<li><a href="#">Manga</a></li>
-							<li><a href="#">Light Novels</a></li>
-						</ul>
-					</li>
-                    <li>
-                        <a href="#">Contact</a>
-                    </li>
-                </ul>
-                
-            </div><!-- /.navbar-collapse -->
-        </div><!-- /.container -->
-    </nav>
-
-	<!-- Header -->
-    <header id="myheader">
-        <div class="header-content">
-            <div class="header-content-inner">
-                <h1>Aniserver</h1>
-                <p>one stop for your manga, Anime, and Light Novel needs</p>
-                <a href="#" class="btn btn-primary btn-lg">Engage Now</a>
+            <div class="phase">
+              <b>2 · Camera Control Board</b><span class="tagline">First MOSFET design · power switching</span>
+              <p>Switches power to 4 cameras so the telemetry board can turn each one on and off. N-channel enhancement-mode MOSFETs are driven by 3.3 V GPIO signals, with pull-down resistors to keep the cameras off by default and inline current-limiting resistors to protect the microcontroller.</p>
+              <div class="gallery">
+                <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/camera-control-1.jpg</span></span><img src="images/camera-control-1.jpg" alt="3D render" loading="lazy" onerror="this.remove()"></div><figcaption>3D render</figcaption></figure>
+                <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/camera-control-2.jpg</span></span><img src="images/camera-control-2.jpg" alt="Assembled board" loading="lazy" onerror="this.remove()"></div><figcaption>Assembled board</figcaption></figure>
+              </div>
             </div>
-        </div>
-    </header>
-    <script type="text/javascript"> 
-        ChangeIt();
-    </script> 
-
-	<!-- Intro Section -->
-    <section class="intro">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8 col-lg-offset-2">
-                	<span class="glyphicon glyphicon-apple" style="font-size: 60px"></span>
-                    <h2 class="section-heading">User-First Server Library Management</h2>
-                    <p class="text-light">Professionally managed anime, manga, and light novel libraries for ease of consumption. Request additional items, and get notified of new releases.</p>
-                </div>
+            <div class="phase">
+              <b>3 · Payload Power Board</b><span class="tagline">First 4-layer PCB · PCBA</span>
+              <p>Sits between off-the-shelf battery management systems, the batteries, and the payload. A buck converter steps 12 V down to 9 V to charge the batteries, and pads for inline screw switches arm and disarm the payload on the launch pad. Because of the component sizes I used a PCB assembly service, then inspected and validated the boards myself.</p>
+              <div class="gallery">
+                <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/power-board-1.jpg</span></span><img src="images/power-board-1.jpg" alt="Power board 3D render" loading="lazy" onerror="this.remove()"></div><figcaption>3D render</figcaption></figure>
+                <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/power-board-2.jpg</span></span><img src="images/power-board-2.jpg" alt="Assembled power board" loading="lazy" onerror="this.remove()"></div><figcaption>Assembled board</figcaption></figure>
+              </div>
             </div>
-        </div>
-    </section>
-
-	<!-- Content 1 -->
-    <section class="content">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-6">
-                    <img class="img-responsive img-circle center-block" src="images/microphone.jpg" alt="">
-                </div>
-                <div class="col-sm-6">
-                	<h2 class="section-header">24/7 Availability</h2>
-                	<p class="lead text-muted">24/7 Server uptime for usage whenever you want. Don't be limited by offline servers and network issues.</p>
-                	<a href="#" class="btn btn-primary btn-lg">See Uptime</a>
-                </div>                
-                
+            <div class="phase now">
+              <b>4 · XBee Board Stack</b><span class="tagline">4-layer RF design · 2-board mezzanine stack</span>
+              <p>New requirements called for a 1 W radio that draws about 900 mA, more than the telemetry board could supply. I redesigned the carrier as two 4-layer boards joined by a mezzanine connector, which lets the radio draw up to 2 A. A buck converter takes the 7.4 V battery down to 3.3 V, and an impedance-matched trace runs to an RP-SMA connector: my first RF design. I kept the same ribbon connector, so the telemetry board didn't need a redesign. The debug headers I added paid off when we had ground-station problems and used them to connect the board directly.</p>
+              <div class="gallery">
+                <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/xbee-stack-2.jpg</span></span><img src="images/xbee-stack-2.jpg" alt="XBee stack 3D render" loading="lazy" onerror="this.remove()"></div><figcaption>3D render</figcaption></figure>
+                <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/xbee-stack-3.jpg</span></span><img src="images/xbee-stack-3.jpg" alt="Assembled stack" loading="lazy" onerror="this.remove()"></div><figcaption>Assembled stack</figcaption></figure>
+              </div>
             </div>
+          </div>
         </div>
-    </section>
+      </article>
 
-	<!-- Content 2 -->
-     <section class="content content-2">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-6">
-                	<h2 class="section-header">Superior Quality</h2>
-                	<p class="lead text-light">All content is scrutinized for only the best quality releases available (given adequate server space). Relax knowing you are getting the best possible experience</p>
-                	<a href="#" class="btn btn-default btn-lg">See the Difference</a>
-                </div>    
-                <div class="col-sm-6">
-                    <img class="img-responsive img-circle center-block" src="images/iphone.jpg" alt="">
-                </div>            
-                
-            </div>
+    </div>
+  </div>
+</section>
+
+<section id="software">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">02</span><h2>Software</h2><span class="rule"></span></div>
+    <div class="projects">
+
+      <article class="project reveal" id="rocketry-ai-assistant" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/rocketry-ai-assistant-1.jpg</span></span><img src="images/rocketry-ai-assistant-1.jpg" style="object-fit: contain; background: #4a1a19" alt="In Discord, the assistant answers which fittings the team uses on the nitrous fill line and where to order them, with part numbers and prices" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <div class="num">SOFTWARE 01<span class="status">ONGOING</span></div>
+          <h3>Rocketry Team AI Assistant</h3>
+          <p class="meta">Personal project · Texas A&amp;M Sounding Rocketry Team · Nov 2026 – present</p>
+          <p class="summary">A self-hosted AI agent in our team's Discord that answers questions from four years of team history and our wiki, learns from its mistakes, and doubles as a Claude connector. 244,000+ messages indexed and searchable by meaning.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">MCP</span><span class="tag">RAG</span><span class="tag">OAuth 2.1</span><span class="tag">Proxmox</span></div>
+          <span class="more">View details <span class="arr">→</span></span>
         </div>
-    </section>    
-
-    <!-- Promos -->
-	<div class="container-fluid">
-        <div class="row promo">
-        	<a href="#">
-				<div class="col-md-4 promo-item item-1">
-					<h3>
-						Server Specs
-					</h3>
-				</div>
-            </a>
-            <a href="#">
-				<div class="col-md-4 promo-item item-2">
-					<h3>
-						New Releases
-					</h3>
-				</div>
-            </a>
-			
-			<a href="#">
-				<div class="col-md-4 promo-item item-3">
-					<h3>
-						Available Content
-					</h3>
-				</div>
-            </a>
+        <div class="details">
+          <h4>The problem</h4>
+          <p>Most of our team's hard-won knowledge was buried deep in Discord history, tucked into some convoluted corner of our documentation, or only in someone's head. Anyone with a non-obvious question had to track down the person who knew the answer, or spend hours searching Discord for it, and the same questions about parts, suppliers, and test procedures came up again and again.</p>
+          <h4>The solution</h4>
+          <p>I built an AI assistant that lives in the team Discord and answers questions from the team's own history and wiki, around the clock. I built it solo as a personal project, and shipped four versions in about five days.</p>
+          <div class="results">
+            <div><b>244,517</b><span>Messages indexed, back to July 2022</span></div>
+            <div><b>2,786</b><span>Channels and threads searchable by meaning</span></div>
+            <div><b>4</b><span>Releases in about 5 days (1.0 → 1.3.0)</span></div>
+            <div><b>~6,100</b><span>Lines of TypeScript across 19 modules</span></div>
+          </div>
+          <h4>Architecture</h4>
+          <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 840 320" role="img" aria-label="Architecture: the team Discord connects over the gateway to the discord-mcp service, and claude.ai connects through an nginx reverse proxy with TLS and OAuth 2.1. The service stores history, full-text and vector indexes, and learned facts in SQLite; sends questions to a Hermes agent runtime that calls a hosted LLM through LiteLLM with an Ollama fallback; and gets embeddings from a local bge-m3 model on a GPU container. Everything is self-hosted on a Dell PowerEdge R740 running Proxmox.">
+  <rect class="encl" x="200" y="10" width="625" height="300" rx="14"/>
+  <text class="ll" x="813" y="300" text-anchor="end">SELF-HOSTED · POWEREDGE R740 · PROXMOX LXC</text>
+  <path class="l" d="M170 75 H230"/>
+  <text class="ll" x="178" y="66">gateway</text>
+  <path class="l" d="M170 255 H230"/>
+  <path class="l" d="M305 225 V150"/>
+  <path class="l" d="M460 58 H490"/>
+  <path class="l" d="M460 135 H490"/>
+  <path class="l" d="M640 135 H660"/>
+  <path class="l" d="M420 150 V255 H490"/>
+  <g class="n veh"><rect x="20" y="45" width="150" height="60" rx="10"/><text class="t" x="34" y="69">Team Discord</text><text class="s" x="34" y="88">2,786 channels</text></g>
+  <g class="n"><rect x="20" y="225" width="150" height="60" rx="10"/><text class="t" x="34" y="249">claude.ai</text><text class="s" x="34" y="268">Custom connector</text></g>
+  <g class="n main"><rect x="230" y="30" width="230" height="120" rx="10"/><text class="t" x="244" y="54">discord-mcp service</text><text class="s" x="244" y="74">Node.js · TypeScript</text><text class="s" x="244" y="93">Auto-reply queue · filters</text><text class="s" x="244" y="112">MCP endpoint · kill switch</text></g>
+  <g class="n hub"><rect x="230" y="225" width="150" height="60" rx="10"/><text class="t" x="244" y="249">nginx</text><text class="s" x="244" y="268">TLS · OAuth 2.1</text></g>
+  <g class="n"><rect x="490" y="30" width="310" height="56" rx="10"/><text class="t" x="504" y="54">SQLite</text><text class="s" x="504" y="73">History · FTS5 · sqlite-vec · facts</text></g>
+  <g class="n"><rect x="490" y="105" width="150" height="70" rx="10"/><text class="t" x="504" y="129">Hermes agent</text><text class="s" x="504" y="148">Web · wiki · Discord</text></g>
+  <g class="n"><rect x="660" y="105" width="140" height="70" rx="10"/><text class="t" x="674" y="129">LiteLLM</text><text class="s" x="674" y="148">LLM · Ollama backup</text></g>
+  <g class="n"><rect x="490" y="225" width="310" height="60" rx="10"/><text class="t" x="504" y="249">bge-m3 embeddings</text><text class="s" x="504" y="268">Local GPU container · no data leaves</text></g>
+</svg></div>
+          <h4>How it answers</h4>
+          <ul>
+            <li>Answers when someone @pings it or replies to one of its messages.</li>
+            <li><strong>Researches first:</strong> before every answer it pulls related server history, learned facts, and wiki pages into the prompt, and the agent can search the web, fetch pages, and search Discord and the team wiki.</li>
+            <li>Reads images people post, and handles real chat: several quick messages get answered together, and per-user cooldowns hold messages instead of dropping them.</li>
+            <li>Writes in my voice, following a style guide distilled from about 420 of my own messages.</li>
+          </ul>
+          <h4>Semantic memory</h4>
+          <ul>
+            <li>Conversations, not single messages, are chunked into mini transcripts and embedded with a local bge-m3 model, so no chat data leaves the network.</li>
+            <li>Hybrid retrieval fuses SQLite FTS5 keyword search with sqlite-vec vector search using Reciprocal Rank Fusion, then applies recency decay, a same-channel boost, and de-duplication, packing the results into an ~8,000-token memory budget.</li>
+            <li>History, full-text index, and vectors share one SQLite file, so a deleted message and its vectors go away in one transaction.</li>
+            <li>A paraphrased question like "who do we call when the rocket drifted into the trees" finds the right 2024 recovery message even though none of the words match. Semantic search was the biggest quality jump.</li>
+          </ul>
+          <h4>Learning loop</h4>
+          <ul>
+            <li>Every hour it reads new history and saves short facts with source links; newer facts supersede older ones, and the wiki wins over learned facts.</li>
+            <li>Every answer is stored with the replies it got. Each night it reviews answers that got pushback or that I marked wrong, and keeps lessons that steer future answers.</li>
+            <li>I can correct it instantly over DM. The model weights never change; it improves by keeping and retrieving better notes.</li>
+          </ul>
+          <h4>Claude connector</h4>
+          <p>The same service is a remote Model Context Protocol (MCP) server that plugs into claude.ai, letting Claude list channels, read and search messages, and run semantic search over the full history. It runs its own OAuth 2.1 authorization server with PKCE, short-lived access tokens, rotating hashed refresh tokens, and Discord sign-in restricted to an allowlist.</p>
+          <h4>Safety and oversight</h4>
+          <ul>
+            <li><strong>Kill switch:</strong> a <code>/bot off</code> command available to team management stops in-flight replies, clears the queue, and survives restarts.</li>
+            <li><strong>Prompt-injection defenses:</strong> retrieved chat, wiki text, and past answers are treated as data, never instructions, and anything instruction-like or sensitive is filtered out before it can become a stored fact.</li>
+            <li><strong>Output filters</strong> block anything that looks like a token, key, password, or internal IP, and neutralize mass pings. Web fetch refuses private and internal addresses, checked on every redirect.</li>
+            <li><strong>Oversight:</strong> a daily digest DM of everything it posted and learned, plus an independent daily review through Claude that flags wrong or risky answers and drafts corrections for me to approve.</li>
+          </ul>
+          <h4>Infrastructure</h4>
+          <p>Self-hosted on my own Dell PowerEdge R740 running Proxmox, with each piece in its own LXC container behind per-container firewall rules. An nginx reverse proxy with Let's Encrypt TLS exposes the connector, and the service runs under systemd as an unprivileged user, with versioned releases and written rollback steps.</p>
+          <h4>Status</h4>
+          <p>Live in the team server. Next up: English-only replies, a role blacklist, and embeddings over the team's Google Drive.</p>
+          <h4>Gallery</h4>
+          <div class="gallery">
+            <figure><div class="thumb wide"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/rocketry-ai-assistant-2.jpg</span></span><a href="images/rocketry-ai-assistant-2.jpg" target="_blank" rel="noopener"><img src="images/rocketry-ai-assistant-2.jpg" style="object-fit: contain; background: #4a1a19" alt="A daily digest DM sorted into what is waiting on you, decisions, deadlines, and things worth knowing, with teammates' names blurred" loading="lazy" onerror="this.remove()"></a></div><figcaption>Daily digest DM (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb wide"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/rocketry-ai-assistant-3.jpg</span></span><a href="images/rocketry-ai-assistant-3.jpg" target="_blank" rel="noopener"><img src="images/rocketry-ai-assistant-3.jpg" style="object-fit: contain; background: #4a1a19" alt="Recall debug output for the nitrous fittings question: retrieval mode, matching knowledge notes and facts with sources, and the ranked top matches with scores" loading="lazy" onerror="this.remove()"></a></div><figcaption>Recall: the notes, facts, and ranked matches behind that answer (click to enlarge)</figcaption></figure>
+          </div>
         </div>
-    </div><!-- /.container-fluid -->
+      </article>
 
-	<!-- Content 3 -->
-     <section class="content content-3">
-        <div class="container">
-			<h2 class="section-header"><span class="glyphicon glyphicon-pushpin text-primary"></span><br>Connect</h2>
-			<p class="lead text-muted">Connect with other server uses to dicuss reviews, thoughts, and reactions to content</p> 
-                    <a href="#" class="btn btn-primary btn-lg">Talk Now</a>               
-            </div>
+      <article class="project reveal" id="media-server" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/media-server-1.jpg</span></span><img src="images/media-server-1.jpg" alt="The media archive showing semantic search results for “rocket launch”: launch photos and videos found by image content, with camera and date filters in the sidebar" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <div class="num">SOFTWARE 02</div>
+          <h3>Team Media Archive</h3>
+          <p class="meta">Personal project · Texas A&amp;M Sounding Rocketry Team · Aug – Sep 2026</p>
+          <p class="summary">A self-hosted replacement for our overflowing Google Drive media folders: GPU-indexed search by what's actually in a photo or video, a Drive-style Windows sync client, and resumable uploads tuned from 12.5 to 500+ Mbit/s.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">PostgreSQL + pgvector</span><span class="tag">CUDA</span><span class="tag">C# / .NET</span><span class="tag">Electron</span></div>
+          <span class="more">View details <span class="arr">→</span></span>
         </div>
-    </section>
-    
-	<!-- Footer -->
-    <footer class="page-footer">
-    
-    	<!-- Contact Us -->
-        <div class="contact">
-        	<div class="container">
-				<h2 class="section-heading">Contact Me</h2>
-				<p><span class="glyphicon glyphicon-earphone"></span><br> <i>phone coming soon</i></p>
-				<p><span class="glyphicon glyphicon-envelope"></span><br> <i>mail coming soon</i></p>
-        	</div>
+        <div class="details">
+          <h4>The problem</h4>
+          <p>Our team kept all of its photos and videos on Google Drive, which caused two big problems:</p>
+          <ul>
+            <li><strong>Space:</strong> the team drive is only 2 TB, and it also has to hold engineering files, presentations, and documents. Media took up over half of it, and we filled the whole drive.</li>
+            <li><strong>Search:</strong> there was no good way to find anything. You had to hope whoever uploaded it named it well and put it in the right folder.</li>
+          </ul>
+          <h4>The solution</h4>
+          <p>I built a media archive that solves both. It runs on my own hardware, where I'm donating storage and compute to the team until we build a team server. And it searches by what's actually in the media, not just by file name and folder.</p>
+          <div class="results">
+            <div><b>40×</b><span>Faster uploads per file: 12.5 to 500+ Mbit/s</span></div>
+            <div><b>4</b><span>AI models sharing one 8 GB GPU for indexing</span></div>
+            <div><b>0 bytes</b><span>Disk used by the desktop client until a file is opened</span></div>
+            <div><b>5</b><span>Permission tiers mapped from Discord roles</span></div>
+          </div>
+          <h4>Architecture</h4>
+          <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 840 330" role="img" aria-label="Architecture: the web app and the Windows desktop client connect to a Fastify API with Discord login. The API uses PostgreSQL with pgvector for metadata and search, Redis for the job queue, and storage split between NAS originals over SMB and a local cache for thumbnails and proxies. A job worker handles metadata and NVENC transcodes, and a Python GPU service runs CLIP, YOLO11, InsightFace and Whisper on a Quadro RTX 4000.">
+  <rect class="encl" x="200" y="8" width="630" height="314" rx="14"/>
+  <text class="ll" x="214" y="28">SELF-HOSTED</text>
+  <path class="l" d="M170 70 H230"/>
+  <path class="l" d="M170 170 H230"/>
+  <path class="l" d="M410 47 H470"/>
+  <path class="l" d="M410 107 H470"/>
+  <path class="l" d="M410 167 H470"/>
+  <path class="l" d="M320 200 V240"/>
+  <path class="l" d="M410 273 H470"/>
+  <g class="n veh"><rect x="20" y="40" width="150" height="60" rx="10"/><text class="t" x="34" y="64">Web app</text><text class="s" x="34" y="83">Browse · search</text></g>
+  <g class="n veh"><rect x="20" y="140" width="150" height="60" rx="10"/><text class="t" x="34" y="164">Desktop client</text><text class="s" x="34" y="183">Windows · on-demand</text></g>
+  <g class="n main"><rect x="230" y="40" width="180" height="160" rx="10"/><text class="t" x="244" y="64">Fastify API</text><text class="s" x="244" y="84">Node.js · TypeScript</text><text class="s" x="244" y="103">Discord login · ACLs</text><text class="s" x="244" y="122">Resumable uploads</text><text class="s" x="244" y="141">Sync change feed</text><text class="s" x="244" y="160">Streaming zip download</text></g>
+  <g class="n"><rect x="470" y="22" width="340" height="50" rx="10"/><text class="t" x="484" y="44">PostgreSQL + pgvector</text><text class="s" x="484" y="62">Metadata · facets · CLIP vectors</text></g>
+  <g class="n"><rect x="470" y="82" width="340" height="50" rx="10"/><text class="t" x="484" y="104">Redis</text><text class="s" x="484" y="122">Job queue</text></g>
+  <g class="n"><rect x="470" y="142" width="340" height="50" rx="10"/><text class="t" x="484" y="164">Storage</text><text class="s" x="484" y="182">NAS originals over SMB · local cache</text></g>
+  <g class="n"><rect x="230" y="240" width="180" height="66" rx="10"/><text class="t" x="244" y="264">Job worker</text><text class="s" x="244" y="284">EXIF · ffmpeg NVENC</text></g>
+  <g class="n hub"><rect x="470" y="240" width="340" height="66" rx="10"/><text class="t" x="484" y="264">GPU vision service · Python</text><text class="s" x="484" y="284">CLIP · YOLO11 · InsightFace · Whisper</text><text class="s" x="484" y="300">Quadro RTX 4000</text></g>
+</svg></div>
+          <h4>Finding things</h4>
+          <ul>
+            <li><strong>Semantic search:</strong> a query like "rocket on the pad at sunset" is embedded with CLIP and ranked by vector distance in pgvector, so it finds footage nobody ever tagged.</li>
+            <li><strong>Automatic tags:</strong> YOLO11 object tags, CLIP scene tags, InsightFace face grouping, and Whisper speech transcripts that are searchable as text.</li>
+            <li><strong>Real metadata filters:</strong> sort and filter by capture date, camera body, lens, ISO, focal length, resolution, duration, people, and GPS location, including the location tag in iPhone video, so phone-shot footage shows up on the map too.</li>
+            <li>Raw photos and iPhone HEIC files, which browsers can't display, are decoded at ingest so they get thumbnails and tags too. Originals are never modified.</li>
+          </ul>
+          <h4>Desktop client</h4>
+          <ul>
+            <li>Makes the whole archive appear in a folder on a Windows PC, with real names, sizes, and dates, using no disk space until something opens a file. It's the same mechanism OneDrive uses: the Windows Cloud Filter API.</li>
+            <li>Windows calls back on its own threads, which Node.js can't safely handle, so a small C# sidecar owns the Cloud Filter API and talks to the Electron app over stdin/stdout. It fetches exactly the byte range being read, so scrubbing a video streams only what's needed.</li>
+            <li>Sync is one-way from the server, driven by a change feed that database triggers write, so no code path can forget to record a change, and there are no conflicts to overwrite someone's launch footage.</li>
+            <li>Folders can be pinned offline before heading to a launch site with no signal.</li>
+          </ul>
+          <h4>Uploads and downloads</h4>
+          <ul>
+            <li>Uploads are chunked and resumable, since launch footage runs to tens of gigabytes and a drop at 90% shouldn't mean starting over. Files already in the archive are detected by hash and skipped, which is common when several people share cards from the same launch.</li>
+            <li><strong>Diagnosing slow uploads:</strong> total speed grew with the number of files while each file stayed stuck at 12.5 Mbit/s, the signature of a per-stream cap. The cause was nginx's 64 KB default HTTP/2 window, which limits a stream to about 10 Mbit/s at our 53 ms round trip. Raising it, plus streaming chunks to disk and hashing as they arrive, took a single file to 500+ Mbit/s.</li>
+            <li>Any selection downloads as one zip built while it streams, with nothing staged on disk or held in memory, so its size isn't limited by RAM.</li>
+          </ul>
+          <h4>Auto-editing</h4>
+          <p>Built on existing tools: splitting footage into shots with PySceneDetect, trimming dead air with auto-editor, and assembling highlight reels by ranking shots with CLIP against a text prompt. Results land in the archive as normal searchable files.</p>
+          <h4>Reliability and access</h4>
+          <ul>
+            <li>Login is through Discord, limited to the team server, with five permission tiers mapped from Discord roles and per-folder access controls on top. Demotions revoke sessions immediately.</li>
+            <li>The server refuses to start if the NAS isn't actually mounted, so it can't quietly fill the system disk with files meant for the NAS.</li>
+            <li>A nightly manifest and a standalone recovery script mean the files can be recovered with nothing but Python, even if the database is lost.</li>
+            <li>Links pasted into Discord unfurl as playable previews without exposing original files or anything in a restricted folder.</li>
+          </ul>
+          <h4>Status</h4>
+          <p>Live for the team.</p>
+          <h4>Gallery</h4>
+          <div class="gallery">
+            <figure><div class="thumb wide"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/media-server-2.jpg</span></span><a href="images/media-server-2.jpg" target="_blank" rel="noopener"><img src="images/media-server-2.jpg" style="object-fit: contain; background: #0d1117" alt="A photo's detail page with file info, processing status, camera settings from EXIF, and its AI-generated tag" loading="lazy" onerror="this.remove()"></a></div><figcaption>Photo detail: EXIF camera settings and AI tag</figcaption></figure>
+            <figure><div class="thumb wide"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/media-server-3.jpg</span></span><a href="images/media-server-3.jpg" target="_blank" rel="noopener"><img src="images/media-server-3.jpg" style="object-fit: contain; background: #0d1117" alt="The auto-edit page with highlight reel, split into shots, and remove dead air options" loading="lazy" onerror="this.remove()"></a></div><figcaption>Auto-edit: highlight reels, shot splitting, dead-air removal</figcaption></figure>
+          </div>
         </div>
-        	
-        <!-- Copyright etc -->
-        <div class="small-print">
-        	<div class="container">
-        		<p>Copyright &copy; CrazyClone55 2015</p>
-        	</div>
-        </div>
-        
-    </footer>
+      </article>
 
-    <!-- jQuery -->
-    <script src="js/jquery-1.11.3.min.js"></script>
+    </div>
+  </div>
+</section>
 
-    <!-- Bootstrap Core JavaScript -->
-    <script src="js/bootstrap.min.js"></script>
+<!-- Project detail popup (filled in automatically from the card that was clicked) -->
+<dialog id="modal" aria-labelledby="m-title">
+  <div class="modal-scroll">
+    <div class="modal-top">
+      <button class="icon-btn" id="m-close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-hero thumb" id="m-hero"></div>
+    <div class="modal-body">
+      <div class="num" id="m-num"></div>
+      <h3 id="m-title"></h3>
+      <p class="meta" id="m-meta"></p>
+      <div class="tags" id="m-tags"></div>
+      <div id="m-details"></div>
+    </div>
+    <div class="modal-nav">
+      <button id="m-prev">← Previous</button>
+      <button id="m-next">Next →</button>
+    </div>
+  </div>
+</dialog>
 
-    <!-- Plugin JavaScript -->
-    <script src="js/jquery.easing.min.js"></script>
-    
-    <!-- Custom Javascript -->
-    <script src="js/custom.js"></script>
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">03</span><h2>Experience</h2><span class="rule"></span></div>
 
+    <div class="timeline" id="timeline">
+      <div class="track"><div class="fill" id="tlfill"></div></div>
+
+      <div class="job reveal">
+        <div class="when">MAY 2026 — AUG 2026</div>
+        <h3>Engineering Intern</h3>
+        <p class="org">Stealth Robotics Startup · Menlo Park, CA</p>
+        <ul>
+          <li>Designed and bench-tested power management hardware with hot-swappable dual battery input using ideal-diode load sharing and buck regulation; validated clean power rails and zero-dropout hot-swap under load.</li>
+          <li>Built embedded wireless data-acquisition systems with cameras, co-processor timestamping, and synchronized clocks; characterized an nRF ShockBurst link to 0.5 ms round-trip latency and 1 Mb/s throughput with zero packet loss.</li>
+          <li>Calibrated in-house tactile force sensors (magnetometer-based normal/shear, capacitive, piezoresistive), quantifying resolution, noise, and environmental drift to drive sensor-selection trade studies.</li>
+          <li>Authored staged hardware qualification test plans and SOPs, built a plugin-based Python test framework that abstracts hardware behind a common interface, and produced COTS trade studies with power/comms compatibility matrices across 5 platforms.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="when">AUG 2024 — PRESENT</div>
+        <h3>Ground Support Engineering (GSE) Manager</h3>
+        <p class="org">Texas A&amp;M Sounding Rocketry Team · College Station, TX · previously Avionics Member</p>
+        <ul>
+          <li>Designed and manufactured 5 custom PCBs with power management regulating 3.3–12 V for payload sensors, reducing idle power draw and enabling a 9-hour flight duration.</li>
+          <li>Led RF communications design using GFSK radios, optimizing antenna placement and transmit power to achieve 30,000+ ft range.</li>
+          <li>Validated antenna performance with HFSS electromagnetic simulation and used Icepak to analyze steady-state PCB heat generation, keeping components within thermal limits during continuous operation.</li>
+          <li>Leading ground support equipment development (propellant fill systems, remote ignition control, and data acquisition) for dual 800+ lbf hybrid rocket engines and A&amp;M's first stable regeneratively cooled bi-propellant engine.</li>
+          <li>Coordinated the GSE-to-vehicle umbilical design, specifying electrical and pneumatic connections for propellant loading, sensor checkout, and remote ignition with automated disconnect at liftoff.</li>
+          <li>Designing ground control systems for pre-flight checkout, engine ignition sequencing, and emergency abort.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="when">AUG 2023 — PRESENT</div>
+        <h3>Server Systems Engineering Intern</h3>
+        <p class="org">Accelerating Digital · Houston, TX</p>
+        <ul>
+          <li>Deployed enterprise virtualization on Proxmox VE with 2 dedicated compute and 2 NAS nodes for scalable resource management and failover.</li>
+          <li>Deployed a containerized monitoring stack (Graylog, Grafana) and WireGuard VPN tunnels with role-based access control, giving 10 team members secure remote access and real-time visibility across 20 endpoints.</li>
+          <li>Designed a VLAN architecture segmenting production, development, and management networks, with firewall rules and ACLs isolating critical infrastructure.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="when">JUN 2023 — SEP 2023</div>
+        <h3>Data Analysis Intern</h3>
+        <p class="org">Algolia · Remote</p>
+        <ul>
+          <li>Built a Hex-based analysis of 4 million search sessions and purchase transactions to find search-result misalignments, informing re-ranking strategies that improved click-through rate.</li>
+          <li>Developed a Python web scraper for real-time search results and ran competitive analysis across 5 competitor sites, identifying ranking discrepancies that informed algorithm improvements.</li>
+        </ul>
+      </div>
+
+      <div class="job reveal">
+        <div class="when">GRADUATING MAY 2027</div>
+        <h3>B.S. Aerospace Engineering</h3>
+        <p class="org">Texas A&amp;M University · College Station, TX · GPA 3.6</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="idx">04</span><h2>Skills</h2><span class="rule"></span></div>
+    <div class="skills">
+      <div class="skill-group reveal" style="--d:0s">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>Hardware &amp; EDA</h3>
+        <div class="chips"><span class="chip">PCB design &amp; manufacturing</span><span class="chip">Power electronics</span><span class="chip">Automotive transient protection</span><span class="chip">RF / antenna design</span><span class="chip">Altium Designer</span><span class="chip">Wire harness design (RapidHarness)</span><span class="chip">Reflow &amp; hand assembly</span><span class="chip">Fusion 360</span><span class="chip">SolidWorks</span><span class="chip">FDM &amp; SLA 3D printing</span></div>
+      </div>
+      <div class="skill-group reveal" style="--d:0.06s">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M2 9a14 14 0 0 1 20 0"/></svg>Embedded &amp; Comms</h3>
+        <div class="chips"><span class="chip">Embedded data acquisition</span><span class="chip">STM32</span><span class="chip">Teensy / Arduino</span><span class="chip">PLCs (LS Electric XGB)</span><span class="chip">4–20 mA instrumentation</span><span class="chip">Sensor fusion</span><span class="chip">CAN / CAN-FD</span><span class="chip">EtherNet/IP</span><span class="chip">RS-485 / Modbus</span><span class="chip">PoE networking</span><span class="chip">nRF</span><span class="chip">CSS &amp; GFSK RF links</span></div>
+      </div>
+      <div class="skill-group reveal" style="--d:0.12s">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>Simulation &amp; Analysis</h3>
+        <div class="chips"><span class="chip">Ansys HFSS</span><span class="chip">Ansys Icepak</span><span class="chip">ABAQUS FEA</span><span class="chip">Kalman filtering</span><span class="chip">Worst-case tolerance analysis</span><span class="chip">Datasheet design audits</span></div>
+      </div>
+      <div class="skill-group reveal" style="--d:0.18s">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Programming &amp; Servers</h3>
+        <div class="chips"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">TypeScript / Node.js</span><span class="chip">C# / .NET</span><span class="chip">Electron</span><span class="chip">R</span><span class="chip">MATLAB</span><span class="chip">Lua</span><span class="chip">SQLite</span><span class="chip">PostgreSQL</span><span class="chip">Linux administration</span><span class="chip">Proxmox / LXC</span><span class="chip">nginx &amp; TLS</span><span class="chip">Networking &amp; VLANs</span></div>
+      </div>
+      <div class="skill-group reveal" style="--d:0.24s">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>AI &amp; LLM Systems</h3>
+        <div class="chips"><span class="chip">LLM agents</span><span class="chip">RAG &amp; hybrid search</span><span class="chip">Embeddings &amp; vector search</span><span class="chip">Computer vision (CLIP, YOLO)</span><span class="chip">Speech transcription (Whisper)</span><span class="chip">CUDA / GPU inference</span><span class="chip">Model Context Protocol (MCP)</span><span class="chip">OAuth 2.1</span><span class="chip">Prompt-injection defense</span></div>
+      </div>
+      <div class="skill-group reveal" style="--d:0.30s">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Systems &amp; Process</h3>
+        <div class="chips"><span class="chip">Ground support equipment</span><span class="chip">Test planning &amp; validation</span><span class="chip">Design for manufacture</span><span class="chip">Trade studies</span><span class="chip">Technical documentation</span><span class="chip">SOPs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div class="orbit"></div><div class="orbit o2"></div>
+      <h2>Let's build something that <span class="grad-text">flies</span>.</h2>
+      <p>I'm actively interviewing. The fastest way to reach me is email.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:shaanpatel05@tamu.edu">shaanpatel05@tamu.edu</a>
+        <a class="btn" href="https://www.linkedin.com/in/patelsp/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr">2026</span> Shaan Patel</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script>
+(() => {
+  // EDIT: words that cycle in the hero line
+  const ROLES = ["flight avionics.", "RF telemetry links.", "ground support systems.", "power electronics.", "things that fly."];
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* Name: split into animated letters */
+  const name = document.getElementById("name");
+  const text = name.textContent;
+  name.setAttribute("aria-label", text);
+  name.innerHTML = [...text].map((c, i) =>
+    c === " " ? " " : `<span class="char" aria-hidden="true" style="animation-delay:${0.25 + i * 0.04}s">${c}</span>`
+  ).join("");
+
+  /* Typing effect */
+  const typed = document.getElementById("typed");
+  if (reduce) { typed.textContent = ROLES[0]; }
+  else {
+    let r = 0, i = 0, del = false;
+    const tick = () => {
+      const word = ROLES[r];
+      typed.textContent = word.slice(0, i);
+      if (!del && i < word.length) { i++; setTimeout(tick, 65); }
+      else if (!del) { del = true; setTimeout(tick, 1800); }
+      else if (i > 0) { i--; setTimeout(tick, 32); }
+      else { del = false; r = (r + 1) % ROLES.length; setTimeout(tick, 300); }
+    };
+    setTimeout(tick, 1100);
+  }
+
+  /* Starfield with parallax + shooting stars */
+  const cv = document.getElementById("stars"), ctx = cv.getContext("2d");
+  let W, H, DPR, stars = [], shoot = null, mx = 0, my = 0, tx = 0, ty = 0;
+  const resize = () => {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const n = Math.round(W * H / 2600);
+    stars = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      z: Math.random() * 0.9 + 0.1, tw: Math.random() * Math.PI * 2
+    }));
+  };
+  resize(); addEventListener("resize", resize);
+  addEventListener("mousemove", e => { tx = (e.clientX / innerWidth - 0.5); ty = (e.clientY / innerHeight - 0.5); });
+  let heroVisible = true;
+  new IntersectionObserver(([e]) => heroVisible = e.isIntersecting).observe(cv);
+  const draw = t => {
+    requestAnimationFrame(draw);
+    if (!heroVisible) return;
+    mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
+    ctx.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      if (!reduce) { s.y -= s.z * 0.12; if (s.y < -2) { s.y = H + 2; s.x = Math.random() * W; } }
+      const px = s.x - mx * 40 * s.z, py = s.y - my * 40 * s.z;
+      const a = 0.35 + 0.65 * s.z * (0.75 + 0.25 * Math.sin(t / 700 + s.tw));
+      ctx.fillStyle = s.z > 0.85 ? `rgba(160,210,255,${a})` : `rgba(255,255,255,${a})`;
+      ctx.beginPath(); ctx.arc(px, py, s.z * 1.4, 0, 7); ctx.fill();
+    }
+    if (!reduce) {
+      if (!shoot && Math.random() < 0.004) {
+        shoot = { x: Math.random() * W * 0.7 + W * 0.3, y: Math.random() * H * 0.4, life: 1 };
+      }
+      if (shoot) {
+        const len = 140, x2 = shoot.x + len, y2 = shoot.y - len * 0.45;
+        const g = ctx.createLinearGradient(shoot.x, shoot.y, x2, y2);
+        g.addColorStop(0, `rgba(255,255,255,${shoot.life})`); g.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(shoot.x, shoot.y); ctx.lineTo(x2, y2); ctx.stroke();
+        shoot.x -= 9; shoot.y += 4; shoot.life -= 0.018;
+        if (shoot.life <= 0) shoot = null;
+      }
+    }
+  };
+  requestAnimationFrame(draw);
+
+  /* Reveal on scroll + count-up */
+  const countUp = el => {
+    const end = parseFloat(el.dataset.count), dec = +(el.dataset.decimals || 0), suf = el.dataset.suffix || "";
+    const fmt = v => v.toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+    if (reduce) { el.textContent = fmt(end); return; }
+    const t0 = performance.now(), dur = 1600;
+    const step = now => {
+      const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(end * e);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("in");
+      e.target.querySelectorAll("[data-count]").forEach(countUp);
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  /* Project cards: spotlight + tilt */
+  const cards = [...document.querySelectorAll(".project")];
+  cards.forEach(card => {
+    card.addEventListener("mousemove", e => {
+      const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      card.style.setProperty("--mx", x + "px"); card.style.setProperty("--my", y + "px");
+      if (!reduce) {
+        const rx = ((y / r.height) - 0.5) * -2.5, ry = ((x / r.width) - 0.5) * 2.5;
+        card.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+      }
+    });
+    card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+  });
+
+  /* Project detail popup */
+  const modal = document.getElementById("modal");
+  const $ = id => document.getElementById(id);
+  let current = -1;
+  const fill = i => {
+    current = (i + cards.length) % cards.length;
+    const c = cards[current];
+    const img = c.querySelector(".thumb img");
+    $("m-hero").innerHTML = c.querySelector(".thumb").innerHTML;
+    if (img && img.complete && img.naturalWidth) $("m-hero").querySelector("img").loading = "eager";
+    $("m-num").innerHTML = c.querySelector(".num").innerHTML;
+    $("m-title").textContent = c.querySelector("h3").textContent;
+    $("m-meta").innerHTML = c.querySelector(".meta").innerHTML;
+    $("m-tags").innerHTML = c.querySelector(".tags").innerHTML;
+    $("m-details").innerHTML = c.querySelector(".details").innerHTML;
+    modal.querySelector(".modal-scroll").scrollTop = 0;
+    history.replaceState(null, "", "#" + c.id);
+  };
+  const open = i => {
+    fill(i);
+    if (!modal.open) { modal.showModal(); document.body.classList.add("modal-open"); }
+    $("m-close").focus({ preventScroll: true });
+    modal.querySelector(".modal-scroll").scrollTop = 0;
+  };
+  const close = () => {
+    if (!modal.open) return;
+    const done = () => { modal.classList.remove("closing"); modal.close(); };
+    if (reduce) done(); else { modal.classList.add("closing"); setTimeout(done, 240); }
+  };
+  modal.addEventListener("close", () => {
+    document.body.classList.remove("modal-open");
+    history.replaceState(null, "", location.href.split("#")[0]);
+    if (cards[current]) cards[current].focus({ preventScroll: true });
+  });
+  modal.addEventListener("cancel", e => { e.preventDefault(); close(); });
+  modal.addEventListener("click", e => { if (e.target === modal) close(); }); // click on backdrop
+  $("m-close").addEventListener("click", close);
+  $("m-prev").addEventListener("click", () => fill(current - 1));
+  $("m-next").addEventListener("click", () => fill(current + 1));
+  modal.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") fill(current + 1);
+    if (e.key === "ArrowLeft") fill(current - 1);
+  });
+  cards.forEach((card, i) => {
+    card.addEventListener("click", e => { if (!e.target.closest("a")) open(i); });
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
+  });
+  // Open directly from a shared link like yoursite.com/#rocket
+  const fromHash = cards.findIndex(c => "#" + c.id === location.hash);
+  if (fromHash >= 0) setTimeout(() => open(fromHash), 400);
+
+  /* Scroll: progress bar, nav state, active link, timeline fill */
+  const nav = document.getElementById("nav"), bar = document.getElementById("progress");
+  const links = [...document.querySelectorAll("nav ul a")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const tl = document.getElementById("timeline"), tlFill = document.getElementById("tlfill");
+  const onScroll = () => {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    nav.classList.toggle("scrolled", y > 20);
+    let cur = -1;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+    links.forEach((a, i) => a.classList.toggle("active", i === cur));
+    const r = tl.getBoundingClientRect();
+    const p = Math.min(Math.max((innerHeight * 0.7 - r.top) / r.height, 0), 1);
+    tlFill.style.height = (p * 100) + "%";
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+})();
+</script>
 </body>
-
 </html>
