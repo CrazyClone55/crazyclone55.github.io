@@ -327,11 +327,107 @@
     .reveal, .fade-up, .hero h1 .char { opacity: 1 !important; transform: none !important; }
     html { scroll-behavior: auto; }
   }
+  /* ---------- Print / PDF ----------
+     Printing (Ctrl+P) or opening the page with ?print builds #print-doc:
+     a cover page, experience and skills, then one page per project with
+     everything from its popup. The live page is hidden while printing. */
+  #print-doc { display: none; }
+  @page { size: letter; margin: 0.5in 0.55in; }
   @media print {
-    nav, .btns, #stars, .scroll-cue, .orbit, #progress { display: none !important; }
-    body { background: #fff; color: #000; }
-    .reveal, .fade-up, .hero h1 .char { opacity: 1 !important; transform: none !important; }
+    html, body { background: #fff !important; }
+    body > *:not(#print-doc) { display: none !important; }
+    #print-doc { display: block !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  #print-doc {
+    --bg: #fff; --bg-2: #fff; --card: #f5f7fb; --card-hover: #f5f7fb;
+    --text: #0b1220; --muted: #566074; --line: #dde2ea;
+    --accent: #2563eb; --accent-2: #0e7490;
+    color: var(--text); background: #fff; font-size: 10pt; line-height: 1.5;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  html.print-preview body { background: #e9ecf1; }
+  html.print-preview body > *:not(#print-doc) { display: none !important; }
+  html.print-preview #print-doc { display: block; width: 7.4in; margin: 24px auto; padding: 0.5in 0.55in; box-shadow: 0 4px 30px rgba(0,0,0,.15); box-sizing: content-box; }
+  @media print { html.print-preview #print-doc { width: auto; margin: 0; padding: 0; box-shadow: none; } }
+  #print-doc * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #print-doc .pd-cover { padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid var(--text); }
+  #print-doc .pd-name { font: 700 30pt/1.05 var(--font-display); letter-spacing: -0.03em; margin: 0; }
+  #print-doc .pd-role { font: 600 12.5pt var(--font-display); color: var(--accent); margin: 4px 0 10px; }
+  #print-doc .pd-pitch { font-size: 10.5pt; margin: 0 0 10px; }
+  #print-doc .pd-line { font-family: var(--font-mono); font-size: 8.5pt; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+  #print-doc .pd-line a { color: var(--accent); }
+  #print-doc .pd-line + .pd-line { margin-top: 3px; }
+  #print-doc .stats { margin: 14px 0 0; border-radius: 10px; grid-template-columns: repeat(4, 1fr); }
+  #print-doc .stat { background: var(--card); padding: 10px 12px; }
+  #print-doc .stat .num { font-size: 17pt; }
+  #print-doc .stat .label { font-size: 7pt; }
+  #print-doc .grad-text, #print-doc .results b { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; color: var(--accent) !important; }
+  #print-doc .pd-h { display: flex; align-items: baseline; gap: 10px; font: 700 16pt var(--font-display); letter-spacing: -0.02em; margin: 0 0 10px; padding-bottom: 5px; border-bottom: 1px solid var(--line); break-after: avoid; }
+  #print-doc .pd-h span { font: 500 9pt var(--font-mono); color: var(--accent-2); }
+  #print-doc .pd-sec { margin-top: 18px; }
+  #print-doc .pd-break { break-before: page; margin-top: 0; }
+
+  #print-doc .job { padding: 0 0 10px; }
+  #print-doc .job .when, #print-doc .job h3, #print-doc .job .org { break-after: avoid; }
+  #print-doc .job li { break-inside: avoid; }
+  #print-doc .job::before { display: none; }
+  #print-doc .job .when { font-size: 8pt; }
+  #print-doc .job h3 { font-size: 11.5pt; margin: 1px 0 0; }
+  #print-doc .job .org { font-size: 9pt; margin: 0 0 4px; }
+  #print-doc .job ul { color: var(--text); padding-left: 16px; margin: 0; }
+  #print-doc .job li { margin-bottom: 2px; }
+
+  #print-doc .skills { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  #print-doc .skill-group { padding: 10px 12px; border-radius: 10px; background: var(--card); break-inside: avoid; }
+  #print-doc .skill-group h3 { font-size: 10.5pt; margin: 0 0 6px; }
+  #print-doc .skill-group h3 svg { width: 14px; height: 14px; }
+  #print-doc .chips { gap: 4px; }
+  #print-doc .chip { font-size: 8pt; padding: 1px 7px; border-radius: 6px; background: #fff; color: var(--text); }
+
+  #print-doc .pp { break-before: page; }
+  #print-doc .pd-h + .pp { break-before: avoid; }
+  #print-doc .pp .num { font-family: var(--font-mono); font-size: 8.5pt; color: var(--accent-2); letter-spacing: .08em; }
+  #print-doc .pp h3 { font: 700 19pt/1.1 var(--font-display); letter-spacing: -0.025em; margin: 3px 0 4px; }
+  #print-doc .pp .meta { font-family: var(--font-mono); font-size: 8.5pt; color: var(--muted); margin: 0 0 8px; }
+  #print-doc .pp .tags { margin-bottom: 10px; gap: 5px; }
+  #print-doc .tag { font-size: 7.5pt; padding: 1px 8px; background: #eef3ff; border-color: #c9d8ff; color: #1d4ed8; }
+  #print-doc .status { font-size: 7.5pt; color: #92400e; background: #fff4e0; border-color: #f0c070; }
+  #print-doc .status::before, #print-doc .phase::after, #print-doc .phase.now::after { box-shadow: none; }
+  #print-doc .phase.now::after { background: #d48806; }
+  #print-doc .thumb { background: #eef1f6; }
+  #print-doc .thumb::after { display: none; }
+  #print-doc .thumb .ph { display: none; }
+  #print-doc .thumb img { filter: none !important; transform: none !important; }
+  #print-doc .pp-hero { aspect-ratio: 16 / 7; border-radius: 10px; margin: 0 0 10px; }
+  #print-doc .pp-summary { font-size: 10.5pt; margin: 0 0 2px; }
+  #print-doc .modal-body { padding: 0; margin: 0; }
+  #print-doc .modal-body p, #print-doc .modal-body li { color: var(--text); }
+  #print-doc .modal-body p { margin: 0 0 7px; }
+  #print-doc .modal-body li { padding-left: 16px; margin-bottom: 4px; }
+  #print-doc .modal-body h4 { font-size: 8.5pt; color: var(--accent); margin: 14px 0 6px; break-after: avoid; }
+  #print-doc .modal-body .results { gap: 8px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); break-inside: avoid; }
+  #print-doc .modal-body .results div { padding: 8px 10px; border-radius: 8px; background: var(--card); }
+  #print-doc .modal-body .results b { font-size: 15pt; }
+  #print-doc .modal-body .results span { font-size: 8pt; line-height: 1.35; display: block; }
+  #print-doc .phase { padding: 0 0 12px 24px; break-inside: avoid; }
+  #print-doc .phase b { font-size: 11pt; }
+  #print-doc .phase .tagline { font-size: 8pt; }
+  #print-doc .gallery { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  #print-doc .gallery figure { break-inside: avoid; }
+  #print-doc .gallery .thumb { border-radius: 8px; }
+  #print-doc .gallery figcaption { font-size: 8pt; margin-top: 3px; }
+  #print-doc .diagram-wrap { padding: 10px; border-radius: 10px; background: #f8fafc; overflow: visible; break-inside: avoid; }
+  #print-doc .diagram { min-width: 0; }
+  #print-doc .diagram .n rect { fill: #fff; stroke: #b9c2d0; }
+  #print-doc .diagram .main rect { fill: #ecfeff; stroke: #0e7490; }
+  #print-doc .diagram .hub rect { stroke: #2563eb; }
+  #print-doc .diagram .veh rect { fill: #fff7e6; stroke: #d48806; }
+  #print-doc .diagram .l { stroke: #0e7490; }
+  #print-doc .diagram .l.pw, #print-doc .diagram .l.can { stroke: #d48806; }
+  #print-doc .diagram .ahf { fill: #d48806; }
+  #print-doc .diagram .encl { fill: #f3f6fc; stroke: #9aa6b8; }
+  #print-doc .diagram .conn { fill: #fff1d6; stroke: #d48806; }
 </style>
 </head>
 <body>
@@ -1258,6 +1354,68 @@
     tlFill.style.height = (p * 100) + "%";
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* Print / PDF: build a static document (see the #print-doc CSS) */
+  let printDoc = null;
+  const buildPrint = () => {
+    if (printDoc) return;
+    const q = sel => document.querySelector(sel);
+    const finalCount = el => {
+      const dec = +(el.dataset.decimals || 0);
+      return parseFloat(el.dataset.count).toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (el.dataset.suffix || "");
+    };
+    const stats = q(".stats").cloneNode(true);
+    stats.classList.remove("reveal");
+    stats.querySelectorAll("[data-count]").forEach(el => el.textContent = finalCount(el));
+    const mail = q('.hero a[href^="mailto:"]').getAttribute("href").slice(7);
+    const li = q('.hero a[href*="linkedin.com"]').getAttribute("href");
+    const site = location.protocol.startsWith("http") ? location.origin.replace(/^https?:\/\//, "") : "crazyclone55.github.io";
+    const strip = s => s.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+    const project = c => `<article class="pp">
+        <div class="num">${c.querySelector(".num").innerHTML}</div>
+        <h3>${c.querySelector("h3").innerHTML}</h3>
+        <p class="meta">${c.querySelector(".meta").innerHTML}</p>
+        <div class="tags">${c.querySelector(".tags").innerHTML}</div>
+        <div class="thumb pp-hero">${c.querySelector(".thumb").innerHTML}</div>
+        <p class="pp-summary">${c.querySelector(".summary").innerHTML}</p>
+        <div class="modal-body">${c.querySelector(".details").innerHTML}</div>
+      </article>`;
+    const group = (id, idx, title) => {
+      const cs = [...document.querySelectorAll(`#${id} .project`)];
+      return `<h2 class="pd-h pd-break"><span>${idx}</span>${title}</h2>` + cs.map(project).join("");
+    };
+    printDoc = document.createElement("div");
+    printDoc.id = "print-doc";
+    printDoc.innerHTML = `
+      <header class="pd-cover">
+        <h1 class="pd-name">${text}</h1>
+        <div class="pd-role">Aerospace engineer · flight avionics, RF telemetry, and ground support systems</div>
+        <p class="pd-pitch">${q(".hero .pitch").innerHTML.trim()}</p>
+        <p class="pd-line">${[...document.querySelectorAll(".hero .facts span")].map(s => `<span>${s.innerHTML}</span>`).join("")}<span>${q(".hero .eyebrow").textContent.split("·")[0].trim()}</span></p>
+        <p class="pd-line"><a href="mailto:${mail}">${mail}</a><a href="${li}">${strip(li)}</a><a href="https://${site}/">${site}</a></p>
+        ${stats.outerHTML}
+      </header>
+      <h2 class="pd-h"><span>01</span>Experience</h2>
+      ${[...document.querySelectorAll("#experience .job")].map(j => j.outerHTML).join("")}
+      <div class="pd-sec"><h2 class="pd-h"><span>02</span>Skills</h2><div class="skills">${q("#skills .skills").innerHTML}</div></div>
+      ${group("projects", "03", "Projects")}
+      ${group("software", "04", "Software")}`;
+    // Static versions of interactive bits
+    printDoc.querySelectorAll(".reveal").forEach(el => el.classList.remove("reveal"));
+    printDoc.querySelectorAll("video").forEach(v => {
+      const i = new Image(); i.src = v.getAttribute("poster"); i.alt = v.getAttribute("aria-label") || ""; v.replaceWith(i);
+    });
+    printDoc.querySelectorAll("figure").forEach(f => { if (!f.querySelector("img")) f.remove(); });
+    printDoc.querySelectorAll(".gallery").forEach(g => {
+      if (g.children.length) return;
+      const h = g.previousElementSibling; if (h && h.tagName === "H4") h.remove(); g.remove();
+    });
+    printDoc.querySelectorAll("figcaption").forEach(f => f.textContent = f.textContent.replace(/\s*\(click to enlarge\)/i, ""));
+    printDoc.querySelectorAll("img").forEach(i => { i.loading = "eager"; });
+    document.body.appendChild(printDoc);
+  };
+  addEventListener("beforeprint", buildPrint);
+  if (/[?&]print\b/.test(location.search)) { document.documentElement.classList.add("print-preview"); buildPrint(); }
 })();
 </script>
 </body>
