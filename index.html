@@ -668,31 +668,70 @@
         <div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-1.jpg</span></span><img src="images/car-telemetry-1.jpg" style="object-position: 50% 44%" alt="The V1 telemetry system: a 3D printed CAN bus and datalogger enclosure with five circular sensor connectors and an antenna port" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <div class="num">PROJECT 03<span class="status">V2 IN PROGRESS</span></div>
-          <h3>Car Telemetry &amp; Vehicle Controller</h3>
+          <h3>Vehicle Control &amp; Telemetry Network</h3>
           <p class="meta">Personal project · Summer 2024 – present</p>
-          <p class="summary">A track telemetry system, then an auxiliary relay controller that kept dying in my car. V2 combines both into a hardened STM32 board built so that no wiring mistake or automotive fault should be able to kill it.</p>
-          <div class="tags"><span class="tag">STM32G0B1</span><span class="tag">CAN-FD</span><span class="tag">Altium Designer</span><span class="tag">Automotive protection</span><span class="tag">Python</span></div>
+          <p class="summary">It started as a track telemetry box and a relay controller that kept dying in my car. V2 is a family of five hardened STM32 boards that talk over CAN and 915 MHz radio, designed so that a wiring mistake or an automotive fault shuts a channel off instead of killing a chip.</p>
+          <div class="tags"><span class="tag">STM32G0B1</span><span class="tag">CAN-FD</span><span class="tag">915 MHz radio</span><span class="tag">Altium Designer</span><span class="tag">Automotive protection</span><span class="tag">Python</span></div>
           <span class="more">View details <span class="arr">→</span></span>
         </div>
         <div class="details">
           <h4>Overview</h4>
-          <p>This started as a telemetry system for track days and grew into a vehicle management system. V2 takes what I learned from the telemetry build and from an auxiliary relay controller that kept failing, and combines them into a single custom board.</p>
+          <p>This started as a telemetry system for track days and grew into a network of boards that control and monitor my car. V2 takes what I learned from the telemetry build and from an auxiliary relay controller that kept failing. One main controller reads the switches and the car's CAN bus, and smaller boards sit where the work is: near the lights, near an antenna, or on a shelf at home.</p>
+          <p>All five boards are laid out and pass Altium's design rule check. None has been built yet, so the ratings below come from calculation, not from a bench.</p>
           <h4>Development</h4>
           <div class="phases">
             <div class="phase"><b>V1 · Telemetry system</b><span class="tagline">Summer 2024 · Arduino Mega</span><p>Read the CAN bus, 4 IR thermometers for brake disc temperatures, a GPS, and an IMU. It recorded everything locally and sent it over a wireless telemetry link.</p></div>
             <div class="phase"><b>Track test · MSR Houston</b><span class="tagline">On a friend's BMW M235iR</span><p>It worked and proved the concept. It also showed what to fix: the wireless data rate was low and choppy, the IMU data was noisy, and only a few CAN channels were set up.</p></div>
             <div class="phase"><b>Proof of concept · Auxiliary relay control</b><span class="tagline">Spring 2026 · switch panel + Arduino</span><p>To control auxiliary loads like light bars and a winch, I 3D scanned an empty space in my car and 3D printed a tray for switches and buttons. An Arduino read the panel and drove a relay board, which switched the car's 12 V relays, so a button could run a programmed sequence like a strobe while a switch controlled the same light directly. It worked well, but the Arduino kept dying: functions dropped out one by one until it had to be replaced. Testing showed the 5 V converter passed voltage spikes through whenever the 12 V supply spiked.</p></div>
-            <div class="phase now"><b>V2 · Hardened STM32 vehicle controller</b><span class="tagline">In progress</span><p>One custom board that combines both projects, designed around the failures I'd seen.</p></div>
+            <div class="phase now"><b>V2 · Five-board vehicle network</b><span class="tagline">In progress · layouts complete</span><p>A hardened main controller first, then relay, GPS and cellular, and RF sensing boards that share its power protection, and a small radio add-on.</p></div>
+            <div class="phase"><b>Next · Motorcycle dash</b><span class="tagline">Concept</span><p>A replacement instrument cluster for my motorcycle on the same electronics. See the end of this page.</p></div>
           </div>
           <h4>V2 at a glance</h4>
           <div class="results">
-            <div><b>398</b><span>Parts across 11 schematic sheets in Altium Designer</span></div>
-            <div><b>16</b><span>Protected outputs: 5 relay drivers, 7 sourcing, 4 sinking</span></div>
-            <div><b>66</b><span>Worst-case tolerance checks, all passing</span></div>
-            <div><b>29</b><span>Issues found in design audits and fixed before layout</span></div>
+            <div><b>5</b><span>Custom boards, laid out in Altium Designer</span></div>
+            <div><b>~1,280</b><span>Parts across the five boards</span></div>
+            <div><b>0</b><span>Altium design rule violations on the final layouts</span></div>
+            <div><b>87</b><span>Worst-case tolerance checks on the main controller, all passing</span></div>
           </div>
-          <p>It's a 12 V automotive controller, rated to survive 24 V jump starts, built around an STM32G0B1 (LQFP-100). It reads 10 buttons and switches, drives 5 automotive relays and 11 more digital outputs, has dual CAN-FD, a 2 to 3.5 in color SPI display, and three hardened UART ports for a radio, a second MCU, and expansion. USB-C goes into the STM32's built-in bootloader, so the board can always be reflashed.</p>
-          <h4>V2 architecture</h4>
+          <h4>Network</h4>
+          <p>The main controller is the hub. Its first CAN port reads the car's bus and its second is a private bus for my own boards, which keeps my nodes' traffic and faults away from the car's network. Boards that are hard to wire use the 915 MHz radio instead and need only power.</p>
+          <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 840 330" role="img" aria-label="Network diagram: the main controller connects to the car's CAN bus on one port and to a private CAN bus on the other. The private bus carries the GPS and cellular board and the RF sensing board. A radio add-on on the main controller links by 915 MHz to two relay boards, a standalone beacon, and a planned motorcycle dash.">
+  <path class="l can" d="M170 60 H330"/>
+  <text class="ll" x="250" y="51" text-anchor="middle">CAN 1</text>
+  <path class="l" d="M330 130 H250 V170 H170"/>
+  <path class="l" d="M250 170 V270 H170"/>
+  <text class="ll" x="262" y="215">CAN 2</text>
+  <path class="l" d="M420 150 V205"/>
+  <text class="ll" x="430" y="182">UART</text>
+  <path class="l wifi" d="M510 235 H570 V45 H620"/>
+  <path class="l wifi" d="M570 125 H620"/>
+  <path class="l wifi" d="M570 205 H620"/>
+  <path class="l wifi" d="M570 235 V285 H620"/>
+  <text class="ll" x="560" y="100" text-anchor="end">915 MHz</text>
+  <g class="n veh"><rect x="20" y="30" width="150" height="60" rx="10"/><text class="t" x="34" y="54">Car CAN bus</text><text class="s" x="34" y="73">Speed, rpm, doors</text></g>
+  <g class="n"><rect x="20" y="140" width="150" height="60" rx="10"/><text class="t" x="34" y="164">GPS + cellular</text><text class="s" x="34" y="183">Location, status</text></g>
+  <g class="n"><rect x="20" y="240" width="150" height="60" rx="10"/><text class="t" x="34" y="264">RF sensing</text><text class="s" x="34" y="283">Receive only</text></g>
+  <g class="n main"><rect x="330" y="30" width="180" height="120" rx="10"/><text class="t" x="344" y="56">Main controller</text><text class="s" x="344" y="76">STM32G0B1</text><text class="s" x="344" y="94">Switches · display</text><text class="s" x="344" y="112">16 outputs</text></g>
+  <g class="n hub"><rect x="330" y="205" width="180" height="60" rx="10"/><text class="t" x="344" y="229">Radio add-on</text><text class="s" x="344" y="248">Plugs into the main</text></g>
+  <g class="n"><rect x="620" y="17" width="200" height="56" rx="10"/><text class="t" x="634" y="41">Relay board · front</text><text class="s" x="634" y="60">8 outputs</text></g>
+  <g class="n"><rect x="620" y="97" width="200" height="56" rx="10"/><text class="t" x="634" y="121">Relay board · rear</text><text class="s" x="634" y="140">8 outputs</text></g>
+  <g class="n"><rect x="620" y="177" width="200" height="56" rx="10"/><text class="t" x="634" y="201">Beacon</text><text class="s" x="634" y="220">Radio add-on, alone</text></g>
+  <g class="n"><rect x="620" y="257" width="200" height="56" rx="10"/><text class="t" x="634" y="281">Motorcycle dash</text><text class="s" x="634" y="300">Concept</text></g>
+</svg></div>
+          <h4>The boards</h4>
+          <ul>
+            <li><strong>Main controller, 106 × 72 mm:</strong> reads 10 switches and buttons, drives 16 protected outputs and a color display, and bridges the car's CAN bus, the private bus, and the radio.</li>
+            <li><strong>Relay board, 124 × 78 mm:</strong> eight smart high-side outputs, each designed to drive an automotive relay coil or up to 5 A directly. It needs only battery power at the far end of the car, with no signal wires back to the dash.</li>
+            <li><strong>GPS and cellular board, 76 × 50 mm:</strong> LTE-M modem, u-blox GNSS receiver, accelerometer, and a LiFePO4 backup cell, so it can still report if the car battery is disconnected.</li>
+            <li><strong>RF sensing board, 90 × 64 mm:</strong> a receive-only board that pairs a Raspberry Pi and software-defined radio with two ESP32 modules for Bluetooth and Wi-Fi scanning.</li>
+            <li><strong>Radio add-on, 33 × 31 mm:</strong> gives the main controller its 915 MHz link, or runs alone from USB-C or batteries as a beacon.</li>
+          </ul>
+          <div class="gallery">
+            <figure><div class="thumb wide"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-5.png</span></span><a href="images/car-telemetry-5.png" target="_blank" rel="noopener"><img src="images/car-telemetry-5.png" style="object-fit: contain; background: #e9edf3" alt="Top layouts of the five boards drawn to the same scale, showing pads and lettering: main controller, relay, RF sensing, GPS and cellular, and radio add-on" loading="lazy" onerror="this.remove()"></a></div><figcaption>All five board layouts at the same scale, pads and lettering only (click to enlarge)</figcaption></figure>
+          </div>
+          <h4>Main controller</h4>
+          <p>The main controller is a 12 V automotive board designed to survive 24 V jump starts, built around an STM32G0B1 (LQFP-100). It reads 10 buttons and switches, drives 5 automotive relays and 11 more digital outputs, has dual CAN-FD, a connector for a 2 to 3.5 in color SPI display, and three hardened UART ports for a radio, a second MCU, and expansion. USB-C goes into the STM32's built-in bootloader, so the board can always be reflashed.</p>
+          <h4>Main controller architecture</h4>
           <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 840 350" role="img" aria-label="Block diagram: 12 V battery power passes through a fuse and TVS, then an eFuse, then a 60 V buck converter and a 3.3 V LDO to the STM32G0B1. Clamped inputs, dual CAN-FD and three UARTs connect on the left; five smart high-side relay drivers, eleven current-limited digital outputs and an SPI color display on the right; USB-C and SWD below.">
   <path class="l pw" d="M150 48 H175"/>
   <path class="l pw" d="M305 48 H330"/>
@@ -722,7 +761,7 @@
   <g class="n veh"><rect x="355" y="285" width="130" height="50" rx="10"/><text class="t" x="369" y="306">USB-C + SWD</text><text class="s" x="369" y="323">ROM bootloader</text></g>
 </svg></div>
           <h4>Protection</h4>
-          <p>Every fault I could think of ends with one channel, or the whole board, switching itself off and recovering, never with a dead chip.</p>
+          <p>Every fault I could think of is meant to end with one channel, or the whole board, switching itself off and recovering, not with a dead chip. The relay, GPS and cellular, and RF sensing boards reuse the same power input and rail protection.</p>
           <ul>
             <li><strong>Reverse battery:</strong> the eFuse's blocking FET stays off and nothing is powered.</li>
             <li><strong>Load dump or overvoltage:</strong> a TVS clamps the spike and the eFuse disconnects above about 34 V. This is the failure that killed the Arduino.</li>
@@ -732,20 +771,26 @@
             <li><strong>Logic rail driven too high:</strong> crowbars on both rails short them until a fuse or the eFuse trips.</li>
             <li><strong>Firmware crash or bad flash:</strong> outputs stay off until firmware enables them, watchdogs reset the MCU, and the ROM USB bootloader always allows a reflash.</li>
           </ul>
-          <h4>Verification before layout</h4>
+          <h4>How it was designed and checked</h4>
           <ul>
-            <li><strong>Datasheet audits:</strong> every circuit reviewed against absolute maximums, injection-current limits, and thresholds. 29 issues found, all fixed.</li>
-            <li><strong>Worst-case tolerance analysis:</strong> a Python script recomputes every threshold and limit at component tolerance extremes, 66 checks in all, including the eFuse turn-on, 5 V output, crowbar trip points, and power in each protection part.</li>
-            <li><strong>Single-source netlist:</strong> the schematic lives in one Python netlist (398 parts, 254 nets, about 1,130 connections) with custom rule checks, such as catching any connector pin wired straight to the MCU. The schematic PDF is generated from it.</li>
-            <li><strong>Library cross-check:</strong> a script matched every IC pin to the datasheets and ST's pin database before I built the Altium library. It caught several look-alike parts whose pinouts differ, any of which would have meant a dead board.</li>
+            <li><strong>AI-assisted workflow:</strong> I set the requirements and make the design calls, and direct AI agents that write the netlists, calculations, and layouts and run the checks in Altium.</li>
+            <li><strong>Single-source netlists:</strong> each circuit lives in one Python file. The schematic drawings, connection lists, and Altium projects are generated from it, so they stay in step. The main controller alone is 402 parts and about 1,150 connections.</li>
+            <li><strong>Worst-case tolerance analysis:</strong> a script recomputes every threshold and limit at the extremes of component tolerance, including eFuse turn-on, the 5 V output, crowbar trip points, and power in each protection part.</li>
+            <li><strong>Datasheet audits:</strong> circuits reviewed against absolute maximums, injection-current limits, and thresholds. The main controller's audits found 29 issues, all fixed before layout.</li>
+            <li><strong>Layout:</strong> four-layer boards with parts on both sides to keep them small, placed and routed with custom scripts, then checked in Altium with no rule violations.</li>
           </ul>
+          <h4>Motorcycle dash (concept)</h4>
+          <p>The next vehicle on the network is a replacement instrument cluster for my motorcycle, with a 7 in sunlight-readable screen and a row of 16 shift and warning lights. The lights run from the STM32, so they are designed to keep working if the screen's computer stops. The case is modeled at 174 × 107 × 32 mm, and the circuit isn't drawn yet.</p>
+          <div class="gallery">
+            <figure><div class="thumb wide"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-6.png</span></span><a href="images/car-telemetry-6.png" target="_blank" rel="noopener"><img src="images/car-telemetry-6.png" style="object-fit: contain; background: #fafafa" alt="Four views of the motorcycle dash case model: front with a 16-light row above the screen, finned back plate, and side profile" loading="lazy" onerror="this.remove()"></a></div><figcaption>Motorcycle dash case model (click to enlarge)</figcaption></figure>
+          </div>
           <h4>Status</h4>
-          <p>The schematic and its verification are complete, and the Altium library is being built. Next come PCB layout, fabrication, hand assembly with a solder-paste stencil and reflow oven, bring-up, and firmware.</p>
+          <p>The five layouts are complete, and 3D printed cases for the relay and RF sensing boards are drawn. Next come fabrication, hand assembly with solder paste and hot air, bring-up, and firmware.</p>
           <h4>Gallery</h4>
           <div class="gallery">
             <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-2.jpg</span></span><img src="images/car-telemetry-2.jpg" alt="The V1 telemetry system from an angle, showing the power switch and connectors" loading="lazy" onerror="this.remove()"></div><figcaption>V1 CAN bus and datalogger</figcaption></figure>
             <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-3.jpg</span></span><img src="images/car-telemetry-3.jpg" style="object-position: 50% 55%" alt="3D printed switch panel in the car tray: a master switch, five indicator lights, five toggle switches, and five push buttons" loading="lazy" onerror="this.remove()"></div><figcaption>3D printed switch panel</figcaption></figure>
-            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-4.png</span></span><a href="images/car-telemetry-4.png" target="_blank" rel="noopener"><img src="images/car-telemetry-4.png" style="object-fit: contain; background: #fff" alt="V2 system schematic: power input and protection, hardened inputs and ports, the STM32G0B1 MCU, protected outputs, and the CAN-FD and display section" loading="lazy" onerror="this.remove()"></a></div><figcaption>V2 system schematic (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-4.png</span></span><a href="images/car-telemetry-4.png" target="_blank" rel="noopener"><img src="images/car-telemetry-4.png" style="object-fit: contain; background: #fff" alt="Main controller system schematic: power input and protection, hardened inputs and ports, the STM32G0B1 MCU, protected outputs, and the CAN-FD and display section" loading="lazy" onerror="this.remove()"></a></div><figcaption>Main controller system schematic (click to enlarge)</figcaption></figure>
           </div>
         </div>
       </article>
