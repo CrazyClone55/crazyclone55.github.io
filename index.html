@@ -789,7 +789,7 @@
           </ul>
           <h4>How it was designed and checked</h4>
           <ul>
-            <li><strong>AI-assisted workflow:</strong> I set the requirements and make the design calls, and direct AI agents that write the netlists, calculations, and layouts and run the checks in Altium.</li>
+            <li><strong>AI-assisted workflow:</strong> I set the requirements and make the design calls, and direct AI agents that write the calculations, and run the design checks in Altium. The point is to double-check my work, speed up iterations, and catch hidden mistakes.</li>
             <li><strong>Single-source netlists:</strong> each circuit lives in one Python file. The schematic drawings, connection lists, and Altium projects are generated from it, so they stay in step. The main controller alone is 402 parts and about 1,150 connections.</li>
             <li><strong>Worst-case tolerance analysis:</strong> a script recomputes every threshold and limit at the extremes of component tolerance, including eFuse turn-on, the 5 V output, crowbar trip points, and power in each protection part.</li>
             <li><strong>Datasheet audits:</strong> circuits reviewed against absolute maximums, injection-current limits, and thresholds. The main controller's audits found 29 issues, all fixed before layout.</li>
