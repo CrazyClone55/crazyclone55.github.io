@@ -664,7 +664,7 @@
         </div>
       </article>
 
-      <article class="project reveal" id="car-telemetry" tabindex="0" role="button" aria-haspopup="dialog">
+<article class="project reveal" id="car-telemetry" tabindex="0" role="button" aria-haspopup="dialog">
         <div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-1.jpg</span></span><img src="images/car-telemetry-1.jpg" style="object-position: 50% 44%" alt="The V1 telemetry system: a 3D printed CAN bus and datalogger enclosure with five circular sensor connectors and an antenna port" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
           <div class="num">PROJECT 03<span class="status">V2 IN PROGRESS</span></div>
@@ -683,8 +683,8 @@
             <div class="phase"><b>V1 · Telemetry system</b><span class="tagline">Summer 2024 · Arduino Mega</span><p>Read the CAN bus, 4 IR thermometers for brake disc temperatures, a GPS, and an IMU. It recorded everything locally and sent it over a wireless telemetry link.</p></div>
             <div class="phase"><b>Track test · MSR Houston</b><span class="tagline">On a friend's BMW M235iR</span><p>It worked and proved the concept. It also showed what to fix: the wireless data rate was low and choppy, the IMU data was noisy, and only a few CAN channels were set up.</p></div>
             <div class="phase"><b>Proof of concept · Auxiliary relay control</b><span class="tagline">Spring 2026 · switch panel + Arduino</span><p>To control auxiliary loads like light bars and a winch, I 3D scanned an empty space in my car and 3D printed a tray for switches and buttons. An Arduino read the panel and drove a relay board, which switched the car's 12 V relays, so a button could run a programmed sequence like a strobe while a switch controlled the same light directly. It worked well, but the Arduino kept dying: functions dropped out one by one until it had to be replaced. Testing showed the 5 V converter passed voltage spikes through whenever the 12 V supply spiked.</p></div>
-            <div class="phase now"><b>V2 · Five-board vehicle network</b><span class="tagline">In progress · layouts complete</span><p>A hardened main controller first, then relay, GPS and cellular, and RF sensing boards that share its power protection, and a small radio add-on.</p></div>
-            <div class="phase"><b>Next · Motorcycle dash</b><span class="tagline">Concept</span><p>A replacement instrument cluster for my motorcycle on the same electronics. See the end of this page.</p></div>
+            <div class="phase now"><b>V2 · Five-board vehicle network</b><span class="tagline">Hardware design complete, not built</span><p>A hardened main controller first, then relay, GPS and cellular, and RF sensing boards that share its power protection, and a small radio add-on.</p></div>
+            <div class="phase"><b>Motorcycle dash</b><span class="tagline">Hardware design complete, not built</span><p>A replacement instrument cluster for my motorcycle that joins the same network. It has its own entry, next on this site.</p></div>
           </div>
           <h4>V2 at a glance</h4>
           <div class="results">
@@ -695,7 +695,7 @@
           </div>
           <h4>Network</h4>
           <p>The main controller is the hub. Its first CAN port reads the car's bus and its second is a private bus for my own boards, which keeps my nodes' traffic and faults away from the car's network. Boards that are hard to wire use the 915 MHz radio instead and need only power.</p>
-          <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 840 330" role="img" aria-label="Network diagram: the main controller connects to the car's CAN bus on one port and to a private CAN bus on the other. The private bus carries the GPS and cellular board and the RF sensing board. A radio add-on on the main controller links by 915 MHz to two relay boards, a standalone beacon, and a planned motorcycle dash.">
+          <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 840 330" role="img" aria-label="Network diagram: the main controller connects to the car's CAN bus on one port and to a private CAN bus on the other. The private bus carries the GPS and cellular board and the RF sensing board. A radio add-on on the main controller links by 915 MHz to two relay boards, a standalone beacon, and the motorcycle dash.">
   <path class="l can" d="M170 60 H330"/>
   <text class="ll" x="250" y="51" text-anchor="middle">CAN 1</text>
   <path class="l" d="M330 130 H250 V170 H170"/>
@@ -716,7 +716,7 @@
   <g class="n"><rect x="620" y="17" width="200" height="56" rx="10"/><text class="t" x="634" y="41">Relay board · front</text><text class="s" x="634" y="60">8 outputs</text></g>
   <g class="n"><rect x="620" y="97" width="200" height="56" rx="10"/><text class="t" x="634" y="121">Relay board · rear</text><text class="s" x="634" y="140">8 outputs</text></g>
   <g class="n"><rect x="620" y="177" width="200" height="56" rx="10"/><text class="t" x="634" y="201">Beacon</text><text class="s" x="634" y="220">Radio add-on, alone</text></g>
-  <g class="n"><rect x="620" y="257" width="200" height="56" rx="10"/><text class="t" x="634" y="281">Motorcycle dash</text><text class="s" x="634" y="300">Concept</text></g>
+  <g class="n"><rect x="620" y="257" width="200" height="56" rx="10"/><text class="t" x="634" y="281">Motorcycle dash</text><text class="s" x="634" y="300">Own project</text></g>
 </svg></div>
           <h4>The boards</h4>
           <ul>
@@ -726,8 +726,24 @@
             <li><strong>RF sensing board, 90 × 64 mm:</strong> a receive-only board that pairs a Raspberry Pi and software-defined radio with two ESP32 modules for Bluetooth and Wi-Fi scanning.</li>
             <li><strong>Radio add-on, 33 × 31 mm:</strong> gives the main controller its 915 MHz link, or runs alone from USB-C or batteries as a beacon.</li>
           </ul>
+          <p>The pictures in this section are computer renders, not photos, and they aren't to the same scale. Connectors are simplified models. 3D models: <a href="https://www.kicad.org/libraries/license/" target="_blank" rel="noopener">KiCad library</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA 4.0</a>.</p>
           <div class="gallery">
-            <figure><div class="thumb wide"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-5.png</span></span><a href="images/car-telemetry-5.png" target="_blank" rel="noopener"><img src="images/car-telemetry-5.png" style="object-fit: contain; background: #e9edf3" alt="Top layouts of the five boards drawn to the same scale, showing pads and lettering: main controller, relay, RF sensing, GPS and cellular, and radio add-on" loading="lazy" onerror="this.remove()"></a></div><figcaption>All five board layouts at the same scale, pads and lettering only (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-5.jpg</span></span><a href="images/car-telemetry-5.jpg" target="_blank" rel="noopener"><img src="images/car-telemetry-5.jpg" alt="Render of the main controller: the STM32 in the center, connectors along both long edges, and a display header on the left" loading="lazy" onerror="this.remove()"></a></div><figcaption>Main controller, top (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-7.jpg</span></span><a href="images/car-telemetry-7.jpg" target="_blank" rel="noopener"><img src="images/car-telemetry-7.jpg" alt="Render of the underside of the main controller, covered in small resistors, capacitors, and protection parts" loading="lazy" onerror="this.remove()"></a></div><figcaption>Main controller, bottom (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-8.jpg</span></span><a href="images/car-telemetry-8.jpg" target="_blank" rel="noopener"><img src="images/car-telemetry-8.jpg" alt="Render of the relay board: two large sealed 12-pin connectors behind a row of power switches" loading="lazy" onerror="this.remove()"></a></div><figcaption>Relay board (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-9.jpg</span></span><a href="images/car-telemetry-9.jpg" target="_blank" rel="noopener"><img src="images/car-telemetry-9.jpg" alt="Render of the RF sensing board: an antenna connector, a long Raspberry Pi header, and two radio modules" loading="lazy" onerror="this.remove()"></a></div><figcaption>RF sensing board (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-10.jpg</span></span><a href="images/car-telemetry-10.jpg" target="_blank" rel="noopener"><img src="images/car-telemetry-10.jpg" alt="Render of the GPS and cellular board: modem socket, radio and GPS modules, and a gold antenna connector" loading="lazy" onerror="this.remove()"></a></div><figcaption>GPS and cellular board (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-11.jpg</span></span><a href="images/car-telemetry-11.jpg" target="_blank" rel="noopener"><img src="images/car-telemetry-11.jpg" alt="Render of the radio add-on: a 915 MHz radio module, USB-C, a button, and the cable connector to the main controller" loading="lazy" onerror="this.remove()"></a></div><figcaption>Radio add-on (click to enlarge)</figcaption></figure>
+          </div>
+          <h4>The cases</h4>
+          <p>Each board has its own 3D printed case, drawn but not printed yet. The main controller's lid has a window for a small status screen, and the readout shown on it is made up. The relay case is sealed with a gasket, and the RF sensing case carries a heat sink for its Raspberry Pi. These are renders too. 3D models: <a href="https://www.kicad.org/libraries/license/" target="_blank" rel="noopener">KiCad library</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA 4.0</a>.</p>
+          <div class="gallery">
+            <figure><div class="thumb wide"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-12.jpg</span></span><a href="images/car-telemetry-12.jpg" target="_blank" rel="noopener"><img src="images/car-telemetry-12.jpg" alt="Render of the five cases side by side: black relay case, RF sensing case with a heat sink, main controller with a small screen, GPS and cellular, and radio add-on" loading="lazy" onerror="this.remove()"></a></div><figcaption>All five cases together (click to enlarge)</figcaption></figure>
+          </div>
+          <div class="gallery">
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-13.jpg</span></span><a href="images/car-telemetry-13.jpg" target="_blank" rel="noopener"><img src="images/car-telemetry-13.jpg" style="object-fit: contain; background: #6b6c6f" alt="Exploded render of the main controller case: lid with a window, small status screen, circuit board, and base" loading="lazy" onerror="this.remove()"></a></div><figcaption>Main controller case, exploded (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-14.jpg</span></span><a href="images/car-telemetry-14.jpg" target="_blank" rel="noopener"><img src="images/car-telemetry-14.jpg" style="object-fit: contain; background: #6b6c6f" alt="Exploded render of the relay board case: black hood, circuit board, red gasket, and floor" loading="lazy" onerror="this.remove()"></a></div><figcaption>Relay board case, exploded (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-15.jpg</span></span><a href="images/car-telemetry-15.jpg" target="_blank" rel="noopener"><img src="images/car-telemetry-15.jpg" alt="Render of the RF sensing board case: a black heat sink clamped on top and gold antenna connectors along the side" loading="lazy" onerror="this.remove()"></a></div><figcaption>RF sensing board case (click to enlarge)</figcaption></figure>
           </div>
           <h4>Main controller</h4>
           <p>The main controller is a 12 V automotive board designed to survive 24 V jump starts, built around an STM32G0B1 (LQFP-100). It reads 10 buttons and switches, drives 5 automotive relays and 11 more digital outputs, has dual CAN-FD, a connector for a 2 to 3.5 in color SPI display, and three hardened UART ports for a radio, a second MCU, and expansion. USB-C goes into the STM32's built-in bootloader, so the board can always be reflashed.</p>
@@ -777,15 +793,10 @@
             <li><strong>Single-source netlists:</strong> each circuit lives in one Python file. The schematic drawings, connection lists, and Altium projects are generated from it, so they stay in step. The main controller alone is 402 parts and about 1,150 connections.</li>
             <li><strong>Worst-case tolerance analysis:</strong> a script recomputes every threshold and limit at the extremes of component tolerance, including eFuse turn-on, the 5 V output, crowbar trip points, and power in each protection part.</li>
             <li><strong>Datasheet audits:</strong> circuits reviewed against absolute maximums, injection-current limits, and thresholds. The main controller's audits found 29 issues, all fixed before layout.</li>
-            <li><strong>Layout:</strong> four-layer boards with parts on both sides to keep them small, placed and routed with custom scripts, then checked in Altium with no rule violations.</li>
+            <li><strong>Layout:</strong> four-layer boards with parts on both sides to keep them small, placed and routed with custom scripts, then checked in Altium with no rule violations. The two lines of every CAN and USB pair are matched to within the recommended length difference.</li>
           </ul>
-          <h4>Motorcycle dash (concept)</h4>
-          <p>The next vehicle on the network is a replacement instrument cluster for my motorcycle, with a 7 in sunlight-readable screen and a row of 16 shift and warning lights. The lights run from the STM32, so they are designed to keep working if the screen's computer stops. The case is modeled at 174 × 107 × 32 mm, and the circuit isn't drawn yet.</p>
-          <div class="gallery">
-            <figure><div class="thumb wide"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-6.png</span></span><a href="images/car-telemetry-6.png" target="_blank" rel="noopener"><img src="images/car-telemetry-6.png" style="object-fit: contain; background: #fafafa" alt="Four views of the motorcycle dash case model: front with a 16-light row above the screen, finned back plate, and side profile" loading="lazy" onerror="this.remove()"></a></div><figcaption>Motorcycle dash case model (click to enlarge)</figcaption></figure>
-          </div>
           <h4>Status</h4>
-          <p>The five layouts are complete, and 3D printed cases for the relay and RF sensing boards are drawn. Next come fabrication, hand assembly with solder paste and hot air, bring-up, and firmware.</p>
+          <p>The hardware design is complete: five board layouts and five 3D printed cases. Nothing in V2 has been built or printed yet. Next come tests of the car connections with bench parts, then fabrication, hand assembly with solder paste and hot air, bring-up, and firmware.</p>
           <h4>Gallery</h4>
           <div class="gallery">
             <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/car-telemetry-2.jpg</span></span><img src="images/car-telemetry-2.jpg" alt="The V1 telemetry system from an angle, showing the power switch and connectors" loading="lazy" onerror="this.remove()"></div><figcaption>V1 CAN bus and datalogger</figcaption></figure>
@@ -794,11 +805,90 @@
           </div>
         </div>
       </article>
+<article class="project reveal" id="motorcycle-dash" tabindex="0" role="button" aria-haspopup="dialog">
+        <div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/motorcycle-dash-1.jpg</span></span><img src="images/motorcycle-dash-1.jpg" alt="Render of the motorcycle dash: a 7 inch screen with rpm, speed, and gear, a row of lights above it, and sealed cables below" loading="lazy" onerror="this.remove()"></div>
+        <div class="body">
+          <div class="num">PROJECT 04<span class="status">DESIGNED, NOT BUILT</span></div>
+          <h3>Motorcycle Dash</h3>
+          <p class="meta">Personal project · December 2026 – present</p>
+          <p class="summary">A sealed replacement instrument cluster for my motorcycle: a 7 in sunlight-readable screen, 16 shift and warning lights, and a radio link to my car's network. The gauges' critical half runs on its own microcontroller, so the warning lights don't depend on the computer that draws the screen.</p>
+          <div class="tags"><span class="tag">STM32G0B1</span><span class="tag">Raspberry Pi CM4</span><span class="tag">MIPI DSI</span><span class="tag">K-line</span><span class="tag">Altium Designer</span><span class="tag">Sealed enclosure</span></div>
+          <span class="more">View details <span class="arr">→</span></span>
+        </div>
+        <div class="details">
+          <h4>Overview</h4>
+          <p>This is designed to replace the stock gauges with one sealed unit. It reads the motorcycle's own sensors and engine computer, shows them on a screen bright enough for daylight, and joins the network I designed for my car, so the two vehicles can share status over 915 MHz radio.</p>
+          <p>The circuit, board, and case are designed, and the board passes Altium's design rule check. Nothing has been built yet, so ratings come from datasheets and calculation, not from a bench.</p>
+          <h4>At a glance</h4>
+          <div class="results">
+            <div><b>7 in</b><span>1024 × 600 screen, rated 1,000 nits</span></div>
+            <div><b>16</b><span>Shift and warning lights, independent of the screen</span></div>
+            <div><b>536</b><span>Parts on one 167 × 107 mm, four-layer board</span></div>
+            <div><b>0</b><span>Altium design rule violations on the final layout</span></div>
+          </div>
+          <div class="gallery">
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/motorcycle-dash-2.jpg</span></span><a href="images/motorcycle-dash-2.jpg" target="_blank" rel="noopener"><img src="images/motorcycle-dash-2.jpg" alt="Exploded render of the dash: finned back plate with a red seal, case body, circuit board, light row, screen, and front glass" loading="lazy" onerror="this.remove()"></a></div><figcaption>Exploded view (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/motorcycle-dash-3.jpg</span></span><a href="images/motorcycle-dash-3.jpg" target="_blank" rel="noopener"><img src="images/motorcycle-dash-3.jpg" alt="Render of the back of the dash: finned aluminum plate with four mounting posts, three antenna sockets, and three sealed plugs" loading="lazy" onerror="this.remove()"></a></div><figcaption>Finned aluminum back (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/motorcycle-dash-4.jpg</span></span><a href="images/motorcycle-dash-4.jpg" target="_blank" rel="noopener"><img src="images/motorcycle-dash-4.jpg" alt="Close render of the cable exits under the dash: three gold antenna sockets and three gray sealed plugs" loading="lazy" onerror="this.remove()"></a></div><figcaption>Sealed plugs and antenna sockets (click to enlarge)</figcaption></figure>
+          </div>
+          <p>All pictures are computer renders, not photos, and the readings on the screen are made up. Connectors are simplified models. 3D models: <a href="https://www.kicad.org/libraries/license/" target="_blank" rel="noopener">KiCad library</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC-BY-SA 4.0</a>.</p>
+          <h4>Architecture</h4>
+          <p>Two processors split the work. An STM32 reads the motorcycle, keeps the mileage, drives the lights, and controls power. A Raspberry Pi Compute Module 4 only draws the screen and handles the heavier radio processing. If the Compute Module stops, the STM32 and the lights are designed to keep running.</p>
+          <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 840 350" role="img" aria-label="Block diagram: bike wiring, the engine computer over K-line, and the GPS and cellular board over CAN connect to an STM32G0B1. The STM32 drives a row of 16 lights, a Bluetooth module for the phone, and a 915 MHz radio to the car's network. It also controls a Compute Module 4, which drives the 7 inch screen and receive-only RF sensing.">
+  <path class="l" d="M200 48 H330"/>
+  <path class="l" d="M200 128 H330"/>
+  <text class="ll" x="265" y="119" text-anchor="middle">K-line</text>
+  <path class="l can" d="M200 208 H265 V170 H330"/>
+  <text class="ll" x="232" y="200" text-anchor="middle">CAN</text>
+  <path class="l" d="M510 48 H640"/>
+  <path class="l wifi" d="M510 128 H640"/>
+  <text class="ll" x="575" y="119" text-anchor="middle">Bluetooth</text>
+  <path class="l wifi" d="M330 185 H290 V298 H200"/>
+  <text class="ll" x="280" y="270" text-anchor="end">915 MHz</text>
+  <path class="l" d="M420 190 V240"/>
+  <text class="ll" x="430" y="220">UART</text>
+  <path class="l" d="M510 265 H575 V213 H640"/>
+  <text class="ll" x="585" y="245">DSI</text>
+  <path class="l" d="M510 298 H640"/>
+  <text class="ll" x="575" y="316" text-anchor="middle">USB</text>
+  <g class="n veh"><rect x="20" y="20" width="180" height="56" rx="10"/><text class="t" x="34" y="44">Bike wiring</text><text class="s" x="34" y="63">Speed, rpm, fuel, oil</text></g>
+  <g class="n veh"><rect x="20" y="100" width="180" height="56" rx="10"/><text class="t" x="34" y="124">Engine computer</text><text class="s" x="34" y="143">Temperature, faults</text></g>
+  <g class="n"><rect x="20" y="180" width="180" height="56" rx="10"/><text class="t" x="34" y="204">GPS + cellular</text><text class="s" x="34" y="223">Same board as car</text></g>
+  <g class="n"><rect x="20" y="270" width="180" height="56" rx="10"/><text class="t" x="34" y="294">Car network</text><text class="s" x="34" y="313">Status, beacons</text></g>
+  <g class="n main"><rect x="330" y="20" width="180" height="170" rx="10"/><text class="t" x="344" y="50">STM32G0B1</text><text class="s" x="344" y="74">Signals · mileage</text><text class="s" x="344" y="94">Lights · power control</text><text class="s" x="344" y="114">Runs with no screen</text></g>
+  <g class="n hub"><rect x="330" y="240" width="180" height="86" rx="10"/><text class="t" x="344" y="268">Compute Module 4</text><text class="s" x="344" y="290">Draws the gauges</text></g>
+  <g class="n"><rect x="640" y="20" width="180" height="56" rx="10"/><text class="t" x="654" y="44">16-light row</text><text class="s" x="654" y="63">Shift, warnings</text></g>
+  <g class="n"><rect x="640" y="100" width="180" height="56" rx="10"/><text class="t" x="654" y="124">Phone</text><text class="s" x="654" y="143">Status and alerts</text></g>
+  <g class="n"><rect x="640" y="185" width="180" height="56" rx="10"/><text class="t" x="654" y="209">7 in screen</text><text class="s" x="654" y="228">1024 × 600</text></g>
+  <g class="n"><rect x="640" y="270" width="180" height="56" rx="10"/><text class="t" x="654" y="294">RF sensing</text><text class="s" x="654" y="313">Receive only</text></g>
+</svg></div>
+          <h4>The board</h4>
+          <ul>
+            <li><strong>Power:</strong> the same hardened 12 V input as my car boards, designed for reverse battery, load dump, and 24 V jump starts.</li>
+            <li><strong>High-speed routing:</strong> the lines of each screen pair are matched to within 0.15 mm, the Compute Module's guideline. USB and CAN pairs are within their recommended limits too.</li>
+            <li><strong>Mileage memory:</strong> stored in FRAM, a memory made for constant rewriting that keeps its contents without power.</li>
+          </ul>
+          <div class="gallery">
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/motorcycle-dash-5.jpg</span></span><a href="images/motorcycle-dash-5.jpg" target="_blank" rel="noopener"><img src="images/motorcycle-dash-5.jpg" alt="Render of the module side of the dash board: a green Compute Module screwed down, white wiring connectors, and radio modules" loading="lazy" onerror="this.remove()"></a></div><figcaption>Module side (click to enlarge)</figcaption></figure>
+            <figure><div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/motorcycle-dash-6.jpg</span></span><a href="images/motorcycle-dash-6.jpg" target="_blank" rel="noopener"><img src="images/motorcycle-dash-6.jpg" alt="Render of the side of the dash board facing the rider: 16 lights along the top edge and the screen ribbon connector" loading="lazy" onerror="this.remove()"></a></div><figcaption>Light side (click to enlarge)</figcaption></figure>
+          </div>
+          <h4>Built for a motorcycle</h4>
+          <ul>
+            <li><strong>Water:</strong> the 174 × 114 × 34.8 mm case has a cord seal behind the back plate, wires that leave through silicone-filled pockets to sealed automotive plugs, sealed antenna sockets, and a vent membrane.</li>
+            <li><strong>Vibration:</strong> the Compute Module is screwed to the board, and plug-in parts are held by latches, screws, or a printed holder.</li>
+            <li><strong>Heat:</strong> the finned aluminum back touches the hot parts through soft pads. My estimates say riding is fine, but standing still in hot sun is not, so the firmware has to dim the screen and then switch it off.</li>
+          </ul>
+          <h4>How it was designed</h4>
+          <p>I set the requirements and make the design calls, and direct AI agents that write the netlist, calculations, layout, and case model and run the checks. The circuit lives in one Python file that generates the schematic and the Altium project.</p>
+          <h4>Status</h4>
+          <p>The hardware design is complete, and nothing has been built or tested. Next are checking a real screen against the case, confirming the motorcycle's wiring, fabrication, and firmware.</p>
+        </div>
+      </article>
 
       <article class="project reveal" id="lumina" tabindex="0" role="button" aria-haspopup="dialog">
         <div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/lumina-1.jpg</span></span><img src="images/lumina-1.jpg" style="object-position: 50% 63%" alt="The empty Lumina control box mounted on the launch tower trailer, lid open, with connector holes marked on its side" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
-          <div class="num">PROJECT 04<span class="status">ONGOING</span></div>
+          <div class="num">PROJECT 05<span class="status">ONGOING</span></div>
           <h3>Lumina Testing and Launch System</h3>
           <p class="meta">Lead GSE member · Texas A&amp;M Sounding Rocketry Team · Sep 2026 – present</p>
           <p class="summary">Testing and launch infrastructure for Lumina, A&amp;M's first liquid-fueled flight vehicle. I'm rebuilding our PLC launch control system as a permanent fixture on the launch tower trailer, with every I/O channel wired out and onboard battery power, to cut setup from hours to under 30 minutes.</p>
@@ -854,7 +944,7 @@
       <article class="project reveal" id="avionics-pcbs" tabindex="0" role="button" aria-haspopup="dialog">
         <div class="thumb"><span class="ph"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>images/xbee-stack-1.jpg</span></span><img src="images/xbee-stack-1.jpg" alt="The assembled XBee board stack with its 1 W radio and RP-SMA antenna connector" loading="lazy" onerror="this.remove()"></div>
         <div class="body">
-          <div class="num">PROJECT 05</div>
+          <div class="num">PROJECT 06</div>
           <h3>Avionics PCBs</h3>
           <p class="meta">Avionics Member · Texas A&amp;M Sounding Rocketry Team</p>
           <p class="summary">Four flight boards, from my first 2-layer design to a 4-layer RF stack with its own power regulation.</p>
